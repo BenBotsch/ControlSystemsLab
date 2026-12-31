@@ -97,7 +97,7 @@ class StepTrace:
         reference: Set point.
         estimate: Estimated state, None without an observer.
         action: Requested and executed action.
-        duration: Compute time of the decision in seconds.
+        duration: Compute time of the decision in seconds, None if it was not measured.
         error_reason: Why the step failed, None if it succeeded.
     """
 
@@ -106,7 +106,7 @@ class StepTrace:
     reference: Vector
     estimate: Vector | None
     action: Action
-    duration: float
+    duration: float | None
     error_reason: str | None = None
 
     def __post_init__(self) -> None:
@@ -114,7 +114,7 @@ class StepTrace:
         object.__setattr__(self, "reference", checked_vector("reference", self.reference))
         if self.estimate is not None:
             object.__setattr__(self, "estimate", checked_vector("estimate", self.estimate))
-        if not 0 <= self.duration < inf:
+        if self.duration is not None and not 0 <= self.duration < inf:
             raise ValueError(f"duration must be finite and not negative, got {self.duration}")
         if self.error_reason is not None:
             checked_name("error_reason", self.error_reason)

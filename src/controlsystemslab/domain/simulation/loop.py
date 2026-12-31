@@ -101,9 +101,9 @@ def simulate(  # noqa: PLR0913, all options are keywords
         raise ValueError(f"steps must be at least 1, got {steps}")
     if (noise is None) != (seed is None):
         raise ValueError("noise and seed must be given together")
-    advance = _advance(plant, sample_time, integration)
+    advance = sample_step(plant, sample_time, integration)
     size = (plant.input_size,)
-    low, high = _checked_limits(limits, size)
+    low, high = checked_limits(limits, size)
     state = checked_array("initial_state", initial_state, (plant.state_size,))
     executed = np.zeros(size)
     outputs = len(plant.output(state, executed))
@@ -133,10 +133,14 @@ def simulate(  # noqa: PLR0913, all options are keywords
     )
 
 
-def _advance(
+def sample_step(
     plant: ContinuousPlant | DiscretePlant, sample_time: float, integration: Integration | None
 ) -> Callable[[Vector, Vector], Vector]:
-    """Return the function that advances the plant by one sample."""
+    """Return the function that advances the plant by one sample.
+
+    Raises:
+        ValueError: If the sample time or the integration does not fit the plant.
+    """
     if isinstance(plant, DiscretePlant):
         if integration is not None:
             raise ValueError("integration has no effect on a discrete plant")
@@ -160,7 +164,12 @@ def _advance(
     return advance
 
 
-def _checked_limits(limits: Limits | None, size: tuple[int]) -> tuple[Vector, Vector]:
+def checked_limits(limits: Limits | None, size: tuple[int]) -> tuple[Vector, Vector]:
+    """Return both limits per actuator. Without limits they are infinite.
+
+    Raises:
+        ValueError: If a size is wrong or a lower limit is above the upper one.
+    """
     if limits is None:
         return np.full(size, -inf), np.full(size, inf)
     low = checked_array("limits", limits.low, size)

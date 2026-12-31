@@ -6,7 +6,6 @@ A controller gets a measurement from the queue only after it has become availabl
 from dataclasses import dataclass
 from enum import StrEnum
 
-import numpy as np
 from bb_contracts import Timestamp
 from numpy.typing import ArrayLike
 
@@ -17,6 +16,7 @@ from controlsystemslab.domain.checks import (
     checked_units,
     exact_duration,
 )
+from controlsystemslab.domain.noise import normal_noise
 
 
 class Quality(StrEnum):
@@ -120,11 +120,8 @@ class MeasurementModel:
         """
         size = len(self.units)
         exact = checked_array("output", output, (size,))
-        stream = np.random.SeedSequence(self.seed, spawn_key=(checked_count("tick", tick),))
-        # A covariance may be singular, which rules out the Cholesky method.
-        noise = np.random.default_rng(stream).multivariate_normal(
-            np.zeros(size), self.covariance, method="eigh"
-        )
+        key = (checked_count("tick", tick),)
+        noise = normal_noise(self.covariance, seed=self.seed, key=key)
         return Measurement(
             tick=tick,
             observed_at=observed_at,

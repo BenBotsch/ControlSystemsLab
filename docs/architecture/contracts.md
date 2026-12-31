@@ -13,6 +13,8 @@
 
 [data-objects.json](../../examples/data-objects.json) shows one configuration. `control_case_from_json` in `domain/control_case.py` reads it into the checked objects of `domain/specs.py`, `domain/measurements.py` and `domain/records.py`. The conventions for times and missing values are in [ADR-007](../adr/ADR-007-time-and-measurements.md).
 
+`run_study` in `application/run_study.py` runs a closed loop. It returns what was known at each decision, a StepTrace per decision and, separately, the reference states for the scorer. The conventions of the loop are in [ADR-008](../adr/ADR-008-closed-loop-and-replay.md).
+
 ## Shared data model
 
 ```mermaid

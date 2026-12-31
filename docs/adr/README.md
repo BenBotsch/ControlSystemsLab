@@ -11,3 +11,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-005](ADR-005-sampling-and-noise.md) | Conventions for sampling and noise | accepted |
 | [ADR-006](ADR-006-researchkit-dependency.md) | ResearchKit from a pinned commit | accepted |
 | [ADR-007](ADR-007-time-and-measurements.md) | Time, availability and missing values of measurements | accepted |
+| [ADR-008](ADR-008-closed-loop-and-replay.md) | Order, fallback and replay of the closed loop | proposed |

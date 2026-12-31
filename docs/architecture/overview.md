@@ -89,7 +89,7 @@ A plant implements a continuous derivative or a discrete step.
 | Strategy | fit, reset, predict or step | The model process has no access to test labels |
 | Evaluator | validate_pairs, score, stratify | Missing cases and undefined metrics are visible |
 | ProposalStore | submit, review, supersede | A changed artifact digest revokes the approval |
-| Clock | now, available_at | Replay and real time are strictly separated |
+| Clock | now, available_at, and advance for a loop | Replay and real time are strictly separated |
 
 CLI, FastAPI and optional MCP tools call the same use cases. `POST /v1/runs` creates a job with an idempotency key, `GET /v1/runs/{id}` shows its state and `POST /v1/comparisons` refuses incompatible protocols with status 409. MCP is limited to reading and comparing at first. No agent parameter is a free shell command, URL or SQL statement.
 
