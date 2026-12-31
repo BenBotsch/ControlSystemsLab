@@ -1,6 +1,6 @@
 # ADR-003 Simulation before hardware
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ Statements hold for the simulated plant only and say so.
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 1 January 2027.

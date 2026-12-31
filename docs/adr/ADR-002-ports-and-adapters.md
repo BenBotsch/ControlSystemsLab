@@ -1,6 +1,6 @@
 # ADR-002 Modular monolith with ports and adapters
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The same test runs with a fake and with a real adapter. Untrusted media are isol
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 1 January 2027.
