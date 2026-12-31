@@ -1,0 +1,33 @@
+{
+  "set_point": 1.0,
+  "actuator_high": 1.2,
+  "dt": 0.1,
+  "tau": 2.0,
+  "steps": 200,
+  "runs": {
+    "pi": {
+      "kp": 1.5,
+      "ki": 0.8,
+      "final_output": 1.0000032683205027,
+      "iae": 1.616400425836698,
+      "effort": 20.918109235574104,
+      "limited_samples": 4
+    },
+    "p_only": {
+      "kp": 1.5,
+      "ki": 0.0,
+      "final_output": 0.5999999999967291,
+      "iae": 8.519707782796138,
+      "effort": 8.340392243265553,
+      "limited_samples": 4
+    },
+    "no_control": {
+      "kp": 0.0,
+      "ki": 0.0,
+      "final_output": 0.0,
+      "iae": 20.000000000000014,
+      "effort": 0.0,
+      "limited_samples": 0
+    }
+  }
+}
