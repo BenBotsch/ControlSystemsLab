@@ -1,6 +1,6 @@
 # ADR-006 ResearchKit from a pinned commit
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -35,4 +35,4 @@ The decision was tried on 31 December 2026 on Windows 11 with Python 3.12 and uv
 
 ## Origin
 
-The maintainer asked for this proposal on 31 December 2026 and has not accepted it yet.
+The maintainer asked for this proposal and accepted it on 31 December 2026.

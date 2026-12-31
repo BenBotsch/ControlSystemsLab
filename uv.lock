@@ -47,6 +47,11 @@ wheels = [
 ]
 
 [[package]]
+name = "bb-research-contracts"
+version = "0.1.0"
+source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=fefd33e4a411965eb648210c4e1bd97314015461#fefd33e4a411965eb648210c4e1bd97314015461" }
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -60,6 +65,7 @@ name = "controlsystemslab"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "bb-research-contracts" },
     { name = "numpy" },
     { name = "scipy" },
 ]
@@ -74,6 +80,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "bb-research-contracts", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=fefd33e4a411965eb648210c4e1bd97314015461" },
     { name = "numpy", specifier = ">=2.1,<3" },
     { name = "scipy", specifier = ">=1.15,<2" },
 ]

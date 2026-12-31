@@ -6,8 +6,12 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
-# The ResearchKit packages join with the first feature that uses them.
-dependencies = ["numpy>=2.1,<3", "scipy>=1.15,<2"]
+# ResearchKit has no published wheels yet, so its commit of v0.1.0 is pinned, see ADR-006.
+dependencies = [
+    "bb-research-contracts @ git+https://github.com/BenBotsch/ResearchKit@fefd33e4a411965eb648210c4e1bd97314015461#subdirectory=packages/contracts",
+    "numpy>=2.1,<3",
+    "scipy>=1.15,<2",
+]
 
 [project.urls]
 Repository = "https://github.com/BenBotsch/ControlSystemsLab"
@@ -15,6 +19,9 @@ Repository = "https://github.com/BenBotsch/ControlSystemsLab"
 [build-system]
 requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/controlsystemslab"]
