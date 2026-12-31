@@ -2,7 +2,7 @@
 id: CTRL-01-01
 title: "Package scaffold and CPU reference loop"
 epic: CTRL-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: []
@@ -90,3 +90,7 @@ The package takes no ResearchKit dependency (open point 2). Baseline and candida
 ### Limits
 
 The loop accepts negative gains because the acceptance criteria only require finite values. The set point and the actuator limits are constants. The test against `examples/pi_loop.py` compares exact floating point values and therefore also detects a changed order of operations.
+
+### CI run
+
+- 2026-12-31: The [CI run 53023720585](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53023720585) on commit `b8271aa` succeeded. 28 tests passed on `ubuntu-24.04` with Python 3.12.3 and on `windows-2025` with Python 3.12.10, and the job `checks` passed. The run was started by hand because the push did not start one. The CI tests the package from the source tree and does not install the built wheel. That part of the definition of done moves to CTRL-07-01. The status is `done`.

@@ -2,7 +2,7 @@
 id: CTRL-07-01
 title: "Continuous integration for Windows and Linux"
 epic: CTRL-07
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]

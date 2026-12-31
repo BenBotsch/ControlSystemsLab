@@ -2,7 +2,7 @@
 id: CTRL-01-02
 title: "Exact step, Euler and RK4 for linear plants"
 epic: CTRL-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]
