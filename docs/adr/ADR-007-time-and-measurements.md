@@ -1,6 +1,6 @@
 # ADR-007 Time, availability and missing values of measurements
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -23,4 +23,4 @@ A comparison of times has no rounding error, so a delay of two samples always hi
 
 ## Origin
 
-The conventions were chosen for CTRL-01-04. The maintainer has not confirmed them yet.
+The conventions were chosen for CTRL-01-04. The maintainer accepted them on 31 December 2026.

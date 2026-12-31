@@ -65,7 +65,8 @@ Chapter 1 data objects, chapter 3 common development contracts. See the [guide](
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Both dependencies are done, so the status is `ready`. The maintainer accepted [ADR-006](../../adr/ADR-006-researchkit-dependency.md), and `bb-research-contracts` became a dependency.
-- 2026-12-31: Implemented the descriptions in `specs.py`, the measurements in `measurements.py`, the records in `records.py`, the reader of the example in `control_case.py` and the clock as port and simulated adapter. The status is `review` because CI has not run on GitHub yet and [ADR-007](../../adr/ADR-007-time-and-measurements.md) is only proposed.
+- 2026-12-31: Implemented the descriptions in `specs.py`, the measurements in `measurements.py`, the records in `records.py`, the reader of the example in `control_case.py` and the clock as port and simulated adapter. The status is `review` because CI has not run on GitHub yet.
+- 2026-12-31: The maintainer accepted [ADR-007](../../adr/ADR-007-time-and-measurements.md).
 
 ### State of the acceptance criteria
 
