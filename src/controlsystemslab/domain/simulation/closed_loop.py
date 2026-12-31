@@ -90,7 +90,7 @@ class LoopSetup:
 class ClosedLoop:
     """One run of a setup, advanced step by step.
 
-    The caller supplies the times. Only the scorer may read `state`.
+    The caller supplies the times. Only the scorer may read `state` and `output`.
     """
 
     def __init__(self, setup: LoopSetup, *, timer: Callable[[], float] | None = None) -> None:
@@ -151,6 +151,16 @@ class ClosedLoop:
         """Reference state for the scorer. No controller or observer gets it."""
         return self._state
 
+    @property
+    def output(self) -> Vector:
+        """Output with its disturbances but without sensor noise, for the scorer.
+
+        A feedthrough shows the previous action, as in the measurement.
+        """
+        exact = self._setup.plant.output(self._state, self._plant_input)
+        elapsed = (self._tick * self._period).total_seconds()
+        return exact + self._disturbance("output", len(exact), elapsed)
+
     def step(self, now: Timestamp, available_at: Timestamp) -> tuple[Information, StepTrace]:
         """Measure, decide, limit and advance the plant by one sample.
 
@@ -171,13 +181,9 @@ class ClosedLoop:
             raise ValueError(f"there is no set point for tick {tick}")
         elapsed = self._elapsed(now)
 
-        output = self._setup.plant.output(self._state, self._plant_input)
         self._queue.add(
             self._setup.sensor.measure(
-                output + self._disturbance("output", len(output), elapsed),
-                tick=tick,
-                observed_at=now,
-                available_at=available_at,
+                self.output, tick=tick, observed_at=now, available_at=available_at
             )
         )
         information = Information(

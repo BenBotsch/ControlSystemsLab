@@ -21,11 +21,14 @@ class StudyRun:
         traces: Record of each decision.
         reference_states: State at each sample and after the last one, for the scorer
             only.
+        reference_outputs: Output at the same times with its disturbances but without
+            sensor noise, for the scorer only.
     """
 
     inputs: tuple[Information, ...]
     traces: tuple[StepTrace, ...]
     reference_states: Matrix
+    reference_outputs: Matrix
 
 
 def run_study(
@@ -47,15 +50,20 @@ def run_study(
         FloatingPointError: If the state stops being finite.
     """
     loop = ClosedLoop(setup, timer=timer)
-    states = [loop.state]
+    states, outputs = [loop.state], [loop.output]
     records = []
     for _ in range(loop.steps):
         records.append(loop.step(clock.now(), clock.available_at(setup.sensor.delay)))
         states.append(loop.state)
+        outputs.append(loop.output)
         clock.advance()
     inputs, traces = zip(*records, strict=True)
-    shape = (len(states), len(states[0]))
-    return StudyRun(inputs, traces, checked_array("reference_states", states, shape))
+    return StudyRun(
+        inputs,
+        traces,
+        checked_array("reference_states", states, (len(states), len(states[0]))),
+        checked_array("reference_outputs", outputs, (len(outputs), len(outputs[0]))),
+    )
 
 
 def first_difference(first: StudyRun, second: StudyRun) -> int | None:
@@ -71,15 +79,15 @@ def first_difference(first: StudyRun, second: StudyRun) -> int | None:
     shorter, longer = sorted((len(first.traces), len(second.traces)))
     if shorter != longer:
         return shorter
-    # The state after the last decision belongs to no tick of its own.
-    if not _equal(first.reference_states[-1], second.reference_states[-1]):
-        return shorter
-    return None
+    # State and output after the last decision belong to no tick of their own.
+    one, other = ((run.reference_states[-1], run.reference_outputs[-1]) for run in (first, second))
+    return None if _equal(one, other) else shorter
 
 
 def _ticks(run: StudyRun) -> list[tuple[object, ...]]:
     traces = (replace(trace, duration=None) for trace in run.traces)
-    return list(zip(run.reference_states[:-1], run.inputs, traces, strict=True))
+    states, outputs = run.reference_states[:-1], run.reference_outputs[:-1]
+    return list(zip(states, outputs, run.inputs, traces, strict=True))
 
 
 def _equal(one: object, other: object) -> bool:

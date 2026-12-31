@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. No feature is ready at the moment. [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) and [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) are in review. [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) is implemented and stays `planned` until CTRL-01-04 is done.
+This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. No feature is ready at the moment. [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) and [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) are in review. [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) and [CTRL-01-06](features/CTRL-01-06-control-metrics.md) are implemented and stay `planned` until the features they depend on are done.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order of work.
 

@@ -146,7 +146,7 @@ def test_the_same_objects_can_run_again() -> None:
         ({"process_noise": ProcessNoise([[0.02]], seed=6)}, 1),
         ({"set_points": np.vstack([np.ones((12, 1)), np.zeros((8, 1))])}, 12),
         ({"set_points": np.ones((15, 1))}, 15),
-        ({"disturbances": ()}, 4),
+        ({"disturbances": ()}, 2),
     ],
 )
 def test_a_changed_run_is_found_at_its_first_different_tick(change, tick: int) -> None:
