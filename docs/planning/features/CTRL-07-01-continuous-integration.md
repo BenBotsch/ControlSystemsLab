@@ -2,7 +2,7 @@
 id: CTRL-07-01
 title: "Continuous integration for Windows and Linux"
 epic: CTRL-07
-status: in_progress
+status: review
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]
@@ -25,7 +25,6 @@ Check every pull request quickly and without external services.
 - Actions pinned to full commit SHAs and `contents: read` by default
 - SBOM and dependency check after a merge
 - Selection of the affected packages and of the suites of dependent consumers
-- Mini suites of all registered consumers for shared contracts
 - After a merge CLI and API tests once both exist, and a Docker image where relevant
 - Reusable workflows through `workflow_call` with fixed input types, a full commit SHA and no blanket secret inheritance. The consumer checks out its own files
 - Write and OIDC rights only in release jobs that need them, and no long-lived publishing token
@@ -39,7 +38,6 @@ GPU runs and real cases in pull requests. Unreviewed external pull requests on p
 - [ ] CI installs the built package on Windows and Ubuntu
 - [ ] A separate job proves that no local workspace import hides a missing wheel
 - [x] The domain imports no vendor SDK
-- [ ] A change of a shared contract runs the mini suites of all registered consumers
 - [x] No workflow passes all secrets on to a reusable workflow
 
 The [definition of done](../definition-of-done.md) applies as well.
@@ -48,7 +46,6 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `domain_import_boundary`
 - `clean_wheel_install`
-- `contract_change_runs_consumer_suites`
 
 ## Expected artifacts
 
@@ -67,6 +64,7 @@ Chapter 6 CI/CD. See the [guide](../../source/ControlSystemsLab.md).
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Completed after a second comparison with the guide.
 - 2026-12-31: Implemented `.github/workflows/ci.yml`, which replaces `checks.yml`, and the tests in `tests/unit/` and `tests/integration/`. The status stays `in_progress` because the workflow has not run on GitHub yet and one criterion is open.
+- 2026-12-31: The maintainer decided open point 11. The criterion on the suites of registered consumers, its scope and its test moved to CTRL-06-01. The status is `review` until the workflow has succeeded on GitHub.
 
 ### State of the acceptance criteria
 
@@ -75,7 +73,7 @@ Chapter 6 CI/CD. See the [guide](../../source/ControlSystemsLab.md).
 | CI installs the built package on Windows and Ubuntu | Partial | `test_clean_wheel_install` passed on Windows. The job `wheel` has not run on GitHub yet |
 | A separate job excludes local workspace imports | Partial | The job `wheel` never installs the project. The same steps passed on Windows in an environment in which `import controlsystemslab` fails |
 | The domain imports no vendor SDK | Met | `test_domain_import_boundary` |
-| A shared contract runs the consumer suites | Open | This repository has no shared contract and no registered consumer, see [open point 11](../open-points.md) |
+| A shared contract runs the consumer suites | Moved | This repository has no shared contract and no registered consumer. The criterion belongs to [CTRL-06-01](CTRL-06-01-e01-trace-export-and-import.md) since the decision on [open point 11](../open-points.md) |
 | No workflow passes on all secrets | Met | `test_workflows_follow_the_rules`, which also checks pinned actions and the default permission |
 
 ### Executed checks

@@ -24,6 +24,7 @@ Let other repositories consume an example without knowing the working directory 
 - Manifest with the further events and the time axis
 - External contract tests
 - Export of technical metadata only, as a redacted event stream
+- Mini suites of all registered consumers for shared contracts
 
 ## Not in scope
 
@@ -36,6 +37,7 @@ Supply evaluation and telemetry delay analysis. They belong to the consumers.
 - [ ] Times are UTC and the interval includes its start and excludes its end
 - [ ] A consumer reads the example without the producer checkout
 - [ ] The metadata export contains no redacted field
+- [ ] A change of a shared contract runs the mini suites of all registered consumers
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -45,6 +47,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `e01_round_trip`
 - `consumer_contract`
 - `metadata_export_is_redacted`
+- `contract_change_runs_consumer_suites`
 
 ## Expected artifacts
 
@@ -65,3 +68,4 @@ Chapter 3 scenario E01, chapter 7 pull request 4. See the [guide](../../source/C
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Completed after a second comparison with the guide.
+- 2026-12-31: Took over the mini suites of all registered consumers from CTRL-07-01 after the decision on open point 11.
