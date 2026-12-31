@@ -44,4 +44,6 @@ files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--import-mode=importlib"]
+# The tests run offline by default. `-m network` selects the others.
+addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not network"]
+markers = ["network: needs access to the package index"]

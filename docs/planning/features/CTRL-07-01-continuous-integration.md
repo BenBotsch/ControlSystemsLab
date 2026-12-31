@@ -2,7 +2,7 @@
 id: CTRL-07-01
 title: "Continuous integration for Windows and Linux"
 epic: CTRL-07
-status: ready
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]
@@ -38,9 +38,9 @@ GPU runs and real cases in pull requests. Unreviewed external pull requests on p
 
 - [ ] CI installs the built package on Windows and Ubuntu
 - [ ] A separate job proves that no local workspace import hides a missing wheel
-- [ ] The domain imports no vendor SDK
+- [x] The domain imports no vendor SDK
 - [ ] A change of a shared contract runs the mini suites of all registered consumers
-- [ ] No workflow passes all secrets on to a reusable workflow
+- [x] No workflow passes all secrets on to a reusable workflow
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -66,3 +66,39 @@ Chapter 6 CI/CD. See the [guide](../../source/ControlSystemsLab.md).
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Completed after a second comparison with the guide.
+- 2026-12-31: Implemented `.github/workflows/ci.yml`, which replaces `checks.yml`, and the tests in `tests/unit/` and `tests/integration/`. The status stays `in_progress` because the workflow has not run on GitHub yet and one criterion is open.
+
+### State of the acceptance criteria
+
+| Criterion | State | Evidence |
+|---|---|---|
+| CI installs the built package on Windows and Ubuntu | Partial | `test_clean_wheel_install` passed on Windows. The job `wheel` has not run on GitHub yet |
+| A separate job excludes local workspace imports | Partial | The job `wheel` never installs the project. The same steps passed on Windows in an environment in which `import controlsystemslab` fails |
+| The domain imports no vendor SDK | Met | `test_domain_import_boundary` |
+| A shared contract runs the consumer suites | Open | This repository has no shared contract and no registered consumer, see [open point 11](../open-points.md) |
+| No workflow passes on all secrets | Met | `test_workflows_follow_the_rules`, which also checks pinned actions and the default permission |
+
+### Executed checks
+
+The checks ran on Windows 11 with Python 3.12 and uv 0.11.28.
+
+| Command | Result |
+|---|---|
+| `uv run --offline --locked pytest -q` | 37 passed, 1 deselected, 6 subtests passed |
+| `uv run --locked pytest -q -m network` | 1 passed |
+| `uv run --no-project --isolated --python 3.12 python -m unittest discover -s tests` | 10 tests passed without further packages |
+| `uv run --locked ruff check .`, `ruff format --check .` and `mypy` | No findings |
+| `uvx pip-audit@2.10.1 -r requirements.txt --disable-pip` with the exported lockfile | No known vulnerabilities |
+| `uvx --from actionlint-py actionlint .github/workflows/ci.yml` | No findings |
+
+### Negative findings
+
+A wheel without the folder `plants` fails `test_clean_wheel_install`, and `import openai` in the domain fails `test_domain_import_boundary`. Both changes were reverted. The first version of the new tests lay directly in `tests/`, where `unittest discover` imports them and fails without pytest.
+
+### Limits
+
+The package has no runtime dependency, so the SBOM lists no component yet. The check of the workflows reads lines and does not parse YAML. A `permissions` block of a single job is not checked. The build backend is limited to a version range and is not part of the lockfile. Python 3.13 is allowed by the package and not tested. Schema checks, property tests, CLI and API tests, a Docker image and reusable workflows join when their subject exists. A selection of affected packages is not needed for a single package.
+
+### Definition of done
+
+Results, data, models, baselines, migration and rights are not concerned because this feature publishes no result and changes no contract.

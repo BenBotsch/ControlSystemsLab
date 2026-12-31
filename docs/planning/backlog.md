@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready features are [CTRL-01-02](features/CTRL-01-02-discretisation-and-integrators.md) and [CTRL-07-01](features/CTRL-07-01-continuous-integration.md).
+This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready feature is [CTRL-01-02](features/CTRL-01-02-discretisation-and-integrators.md), and [CTRL-07-01](features/CTRL-07-01-continuous-integration.md) is in progress.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order of work.
 
@@ -98,7 +98,7 @@ Make the laboratory installable, checkable, operable and presentable.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-07-01](features/CTRL-07-01-continuous-integration.md) | Continuous integration for Windows and Linux | ready | p0 | CTRL-01-01 |
+| [CTRL-07-01](features/CTRL-07-01-continuous-integration.md) | Continuous integration for Windows and Linux | in_progress | p0 | CTRL-01-01 |
 | [CTRL-07-02](features/CTRL-07-02-run-persistence.md) | Persistence of runs and predictions | planned | p1 | CTRL-02-01, RK-01-05 |
 | [CTRL-07-03](features/CTRL-07-03-command-line.md) | Command line for studies | planned | p1 | CTRL-02-05, RK-02-06 |
 | [CTRL-07-04](features/CTRL-07-04-http-api-and-mcp.md) | HTTP API and read-only MCP tools | planned | p2 | CTRL-07-03 |

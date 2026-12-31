@@ -14,6 +14,7 @@ uv run --locked pytest
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy
+uv run --locked pytest -m network
 ```
 
-The first two commands need Python 3.12 and no further packages. The others need [uv](https://docs.astral.sh/uv/), which installs the locked tools. CI runs the planning checks and the examples on Ubuntu and the pytest tests on Ubuntu and Windows. Lint, type checks and the installed wheel join CI with [CTRL-07-01](docs/planning/features/CTRL-07-01-continuous-integration.md).
+The first two commands need Python 3.12 and no further packages. The others need [uv](https://docs.astral.sh/uv/), which installs the locked tools. The last command builds the wheel, installs it in a fresh environment and needs network access. CI runs the planning checks, the examples, lint and type checks on Ubuntu. The pytest tests and the installed wheel run on Ubuntu and Windows. After a push to `develop` or `main` CI also checks the locked dependencies for known vulnerabilities and stores an SBOM for 30 days.
