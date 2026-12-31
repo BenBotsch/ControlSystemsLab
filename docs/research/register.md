@@ -1,6 +1,6 @@
 # Research register
 
-The addresses come from the guide of 31 December 2026. None of them has been opened or checked in this repository. Claims, code, weights, data, licences and revisions are therefore unreviewed for every entry. Preprints are research approaches and no independently confirmed results. The register rules are in [benchmark.md](benchmark.md).
+The addresses come from the guide of 31 December 2026. None of them has been opened or checked in this repository. Claims, code, weights, data, licences and revisions are therefore unreviewed for every entry. Preprints are research approaches and no independently confirmed results. Publication status and reproducibility are judged for each entry. A publication guarantees neither open weights nor redistributable data. Before an automated pipeline uses a source, its accessibility, current usage rights and concrete revision are fixed. The register rules are in [benchmark.md](benchmark.md).
 
 ## Papers
 

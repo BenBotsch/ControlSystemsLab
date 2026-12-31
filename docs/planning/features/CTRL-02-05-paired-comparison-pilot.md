@@ -24,6 +24,7 @@ Answer the leading question for the first time. This is the second half of the t
 - Same plant, start values, set points and disturbances per strategy
 - Protocol, metrics and splits under `protocols/primary/v1/`
 - Hypothesis, exclusions, minimum improvement and maximum acceptable harm fixed before the first result
+- A run with model error, so that the plant differs from the model the controller was designed for
 
 ## Not in scope
 
@@ -37,6 +38,7 @@ A release claim on a sealed holdout.
 - [ ] An unclear result leaves the reference in place
 - [ ] Unresolvable resources block the run
 - [ ] Deterministic strategies count independent scenarios only
+- [ ] The model error is stated and both strategies are scored with and without it
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -65,3 +67,4 @@ Chapter 5, chapter 7 pull request 3. See the [guide](../../source/ControlSystems
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Added the model error of the leading question to the scope.

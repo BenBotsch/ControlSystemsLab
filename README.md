@@ -29,7 +29,7 @@ All plants are simulated or emulated. The public project never connects to real 
 - [Architecture](docs/architecture/overview.md), [contracts](docs/architecture/contracts.md), [cooperation between repositories](docs/architecture/collaboration.md) and [operations and security](docs/architecture/security-and-operations.md)
 - [Experiments](docs/research/experiments.md), [benchmark](docs/research/benchmark.md) and [research register](docs/research/register.md)
 - [Data card](DATA_CARD.md)
-- [Backlog](docs/planning/backlog.md) with 7 epics and 52 features and the [roadmap](docs/planning/roadmap.md)
+- [Backlog](docs/planning/backlog.md) with 7 epics and 60 features and the [roadmap](docs/planning/roadmap.md)
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

@@ -25,6 +25,8 @@ Turn the threat model into tests.
 - Unique package source, lockfile and approved wheels
 - Isolated decoder with limits for size, paths, resolution and compute time
 - Data classes public, synthetic-reviewed, restricted and sensitive
+- Model artifacts from permitted versioned sources, Safetensors preferred, no uncontrolled code execution
+- Cache keys that contain schema, data, rights scope, model, code and parameters
 
 ## Not in scope
 
@@ -36,6 +38,7 @@ Processing of sensitive or personal data, which stays disabled.
 - [ ] A damaged download ends the import before a model starts
 - [ ] An unknown package supplier is rejected
 - [ ] Data of unknown origin stays blocked
+- [ ] A role change or a new model forces a separate cache entry
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -60,3 +63,4 @@ Chapter 6 threat model. See the [guide](../../source/ControlSystemsLab.md).
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Added the threat model rows on model artifacts and poisoned caches.

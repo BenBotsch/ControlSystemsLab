@@ -18,6 +18,7 @@ Provide plants, discretisation, measurement model and replay so that every contr
 | [CTRL-01-06](features/CTRL-01-06-control-metrics.md) | Control quality metrics and limit violations | planned | p0 | CTRL-01-05 |
 | [CTRL-01-07](features/CTRL-01-07-coupled-tank-plants.md) | Nonlinear tank plants | planned | p1 | CTRL-01-05 |
 | [CTRL-01-08](features/CTRL-01-08-laboratory-plants.md) | Motor, thermal and unstable plants | planned | p2 | CTRL-01-07 |
+| [CTRL-01-09](features/CTRL-01-09-battery-and-building-plants.md) | Battery, chemical process and building plants | planned | p2 | CTRL-01-06, CTRL-01-07 |
 
 ## [CTRL-02](epics/CTRL-02-algorithms-and-tuning.md) Algorithm families and tuning
 
@@ -37,6 +38,7 @@ Compare classical, optimising, robust, adaptive, nonlinear and learned controlle
 | [CTRL-02-10](features/CTRL-02-10-advanced-mpc.md) | Nonlinear, economic and distributed MPC | planned | p2 | CTRL-01-07, CTRL-02-04 |
 | [CTRL-02-11](features/CTRL-02-11-learned-controllers.md) | Learned and fuzzy controllers | idea | p3 | CTRL-02-05 |
 | [CTRL-02-12](features/CTRL-02-12-generated-controller-configurations.md) | Study of generated controller configurations | idea | p3 | CTRL-02-06 |
+| [CTRL-02-13](features/CTRL-02-13-confirmatory-statistics.md) | Confirmatory statistics of controller studies | planned | p2 | CTRL-02-05, RK-02-04 |
 
 ## [CTRL-03](epics/CTRL-03-identification-and-discovery.md) System identification and physics discovery
 
@@ -63,6 +65,7 @@ Estimate states from noisy and delayed measurements, detect faults and compare p
 | [CTRL-04-04](features/CTRL-04-04-diagnosis-methods.md) | Diagnosis methods and external diagnosis data | planned | p2 | CTRL-04-03 |
 | [CTRL-04-05](features/CTRL-04-05-fault-tolerant-control.md) | Fault state machine and fault-tolerant control | planned | p1 | CTRL-04-03, CTRL-05-01 |
 | [CTRL-04-06](features/CTRL-04-06-multi-sensor-robotics.md) | Multi-sensor fusion for civil laboratory robotics | idea | p3 | CTRL-04-02 |
+| [CTRL-04-07](features/CTRL-04-07-calibration-and-uncertainty.md) | Calibration and uncertainty of probabilistic outputs | planned | p2 | CTRL-02-05, CTRL-04-04 |
 
 ## [CTRL-05](epics/CTRL-05-safety-and-embedded.md) Safety monitor and embedded controllers
 
@@ -104,6 +107,11 @@ Make the laboratory installable, checkable, operable and presentable.
 | [CTRL-07-07](features/CTRL-07-07-observability-and-recovery.md) | Tracing, metrics and recovery exercise | planned | p2 | CTRL-07-02 |
 | [CTRL-07-08](features/CTRL-07-08-release-and-report.md) | Release process and first release report | planned | p1 | CTRL-02-05, CTRL-06-01, CTRL-07-01 |
 | [CTRL-07-09](features/CTRL-07-09-method-register-and-updates.md) | Method register and monthly source review | planned | p2 | CTRL-02-05 |
+| [CTRL-07-10](features/CTRL-07-10-benchmark-suites.md) | Benchmark suites and sealed tests | planned | p1 | CTRL-02-05, CTRL-07-01 |
+| [CTRL-07-11](features/CTRL-07-11-port-contracts.md) | Port contracts with fake and real adapters | planned | p1 | CTRL-02-01, CTRL-06-02 |
+| [CTRL-07-12](features/CTRL-07-12-shadow-mode.md) | Shadow mode for candidate strategies | planned | p2 | CTRL-02-05, CTRL-07-02 |
+| [CTRL-07-13](features/CTRL-07-13-single-gpu-profile.md) | Single GPU profile | planned | p2 | CTRL-02-05, RK-02-05 |
+| [CTRL-07-14](features/CTRL-07-14-team-profile.md) | Team profile for parallel studies | idea | p3 | CTRL-07-02, CTRL-07-04 |
 
 ## Dependencies on other repositories
 
@@ -113,5 +121,6 @@ Make the laboratory installable, checkable, operable and presentable.
 | [RK-01-05](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-05-prediction-evidence-score-review.md) | ResearchKit | Prediction, Evidence, Score, Artifact and Review |
 | [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) | ResearchKit | Schema export with valid, invalid and older examples |
 | [RK-02-04](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-04-paired-statistics.md) | ResearchKit | Paired group statistics |
+| [RK-02-05](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-05-resource-protocol.md) | ResearchKit | Resource and latency protocol |
 | [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) | ResearchKit | Command line for validate, run and compare |
 | [DT-01-04](https://github.com/BenBotsch/DigitalTwinRL/blob/develop/docs/planning/features/DT-01-04-replay-and-scenarios.md) | DigitalTwinRL | Scenario format, deterministic reset and replay |

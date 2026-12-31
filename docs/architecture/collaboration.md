@@ -2,7 +2,7 @@
 
 ## Responsibilities
 
-Three public applications stay independent. Their names are planning decisions. Every demo runs locally with its own synthetic fixtures and without access to another private project. The table records the plan of the guide and does not state that these repositories exist.
+Three public applications stay independent. Their names are planning decisions. Every demo runs locally with its own synthetic fixtures and without access to another private project. The shared libraries discussed for the portfolio need not be published for the first working state. The table records the plan of the guide and does not state that these repositories exist.
 
 | Responsible | Lead | Handover to other projects |
 |---|---|---|
@@ -16,7 +16,7 @@ Three public applications stay independent. Their names are planning decisions. 
 
 ## Shared repositories
 
-In the first stage contracts, JSON examples and a minimal reference adapter live in the first project that uses them. Others consume a checked schema artifact or a versioned wheel. Source code is never copied as a whole. In the second stage shared parts move out after the second real use. One place stays responsible per package and every consumer may contribute.
+In the first stage contracts, JSON examples and a minimal reference adapter live in the first project that uses them. Others consume a checked schema artifact or a versioned wheel. Source code is never copied as a whole. Earlier names from the planning conversation denote modules or planned integrations here. In the second stage shared parts move out after the second real use. One place stays responsible per package and every consumer may contribute.
 
 | Shared repository | Package boundary | Responsibility and review |
 |---|---|---|
@@ -50,7 +50,7 @@ Arrows show delivery paths. A laboratory imports public package interfaces only.
 1. **Source code.** A public Python API is delivered as a wheel and C++ as a versioned Conan package with a CMake target. The Python project states the package source, freezes versions in the lockfile and installs in a fresh environment on Windows and Linux. A workspace override is used during local development only. See [uv workspaces](https://docs.astral.sh/uv/concepts/workspaces/) and [index settings](https://docs.astral.sh/uv/reference/settings/).
 2. **Results.** A version manifest names source repository, commit, release, media type, schema, hash, rights class and parents. The target loads it into quarantine first and uses approved sources and local folders only. Size, checksum, publisher, format, usage right, permitted time and split are checked before import. A hash alone does not prove origin.
 3. **Plugins.** Plugins installed through [PyPA entry points](https://packaging.python.org/en/latest/specifications/entry-points/) are loaded only after a match with the approved catalogue. No Python module is imported from a data manifest. ONNX, FMUs and native packages count as potentially executable and start isolated after a check.
-4. **CI.** [Reusable GitHub workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows) are referenced through `workflow_call` with typed inputs and a checked full commit SHA. Secrets are not inherited wholesale. Shared helpers are installed as a checked package.
+4. **CI.** [Reusable GitHub workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows) are referenced through `workflow_call` with typed inputs and a checked full commit SHA. Secrets are not inherited wholesale. The consumer checks out its own files. Shared helpers are installed as a checked package.
 5. **Documentation.** A public repository links the release download, a DOI if there is one, the licence, `CITATION.cff`, the model card and a reference back in the consumer. Markdown links serve reading and immutable IDs serve execution.
 
 The guide gives this package reference as an example for the time after publication. The version range is fictitious.
@@ -103,4 +103,4 @@ A shared change starts as an issue in the consumer with the label `scope:shared`
 
 ## Local import test
 
-[check_artifact.py](../../examples/check_artifact.py) shows the receiving side with a tiny artificial artifact. In a real build the expected values come from a separately verified approval. The expected hash is never taken from the same unverified source as the payload. The test checks the envelope. The domain adapter then validates the whole payload including units, time windows and parents. It checks neither a signature nor the real identity of the producer.
+[check_artifact.py](../../examples/check_artifact.py) shows the receiving side with a tiny artificial artifact. In a real build the expected values come from a separately verified approval. The expected hash is never taken from the same unverified source as the payload. The test checks the envelope. The domain adapter then validates the whole payload including units, time windows and parents. It checks neither a signature nor the real identity of the producer. A build therefore verifies a trusted proof of origin first and only then resolves the approved component for the local run.

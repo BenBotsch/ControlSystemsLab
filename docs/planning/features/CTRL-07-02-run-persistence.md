@@ -23,6 +23,7 @@ Store runs so that they can be compared and audited.
 - Tables from `examples/runs.sql` in SQLite or JSONL
 - Table run_components with run, role, component and digest
 - Foreign keys are enabled per SQLite connection
+- Pipeline with immutable intermediate products, so that a change recomputes only dependent outputs
 
 ## Not in scope
 
@@ -33,6 +34,7 @@ PostgreSQL and a shared artifact store.
 - [ ] The same run cannot be stored twice
 - [ ] A failed or abstaining prediction has a reason and no value
 - [ ] Before approval every expected case of the split exists exactly once
+- [ ] After a change of one component only the dependent results are recomputed
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -57,3 +59,4 @@ Chapter 4. See the [guide](../../source/ControlSystemsLab.md).
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Added the pipeline pattern of chapter 2 to the scope.

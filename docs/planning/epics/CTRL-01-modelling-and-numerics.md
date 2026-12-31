@@ -40,6 +40,7 @@ None.
 | [CTRL-01-06](../features/CTRL-01-06-control-metrics.md) | Control quality metrics and limit violations | [CTRL-01-05](../features/CTRL-01-05-deterministic-loop-and-replay.md) |
 | [CTRL-01-07](../features/CTRL-01-07-coupled-tank-plants.md) | Nonlinear tank plants | [CTRL-01-05](../features/CTRL-01-05-deterministic-loop-and-replay.md) |
 | [CTRL-01-08](../features/CTRL-01-08-laboratory-plants.md) | Motor, thermal and unstable plants | [CTRL-01-07](../features/CTRL-01-07-coupled-tank-plants.md) |
+| [CTRL-01-09](../features/CTRL-01-09-battery-and-building-plants.md) | Battery, chemical process and building plants | [CTRL-01-06](../features/CTRL-01-06-control-metrics.md), [CTRL-01-07](../features/CTRL-01-07-coupled-tank-plants.md) |
 
 ## Source
 

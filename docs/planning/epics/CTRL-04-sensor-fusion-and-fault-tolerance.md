@@ -37,6 +37,7 @@ A universal zero command is not treated as a safe state. The safe state belongs 
 | [CTRL-04-04](../features/CTRL-04-04-diagnosis-methods.md) | Diagnosis methods and external diagnosis data | [CTRL-04-03](../features/CTRL-04-03-fault-model-and-residuals.md) |
 | [CTRL-04-05](../features/CTRL-04-05-fault-tolerant-control.md) | Fault state machine and fault-tolerant control | [CTRL-04-03](../features/CTRL-04-03-fault-model-and-residuals.md), [CTRL-05-01](../features/CTRL-05-01-simplex-safety-monitor.md) |
 | [CTRL-04-06](../features/CTRL-04-06-multi-sensor-robotics.md) | Multi-sensor fusion for civil laboratory robotics | [CTRL-04-02](../features/CTRL-04-02-advanced-estimators.md) |
+| [CTRL-04-07](../features/CTRL-04-07-calibration-and-uncertainty.md) | Calibration and uncertainty of probabilistic outputs | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md), [CTRL-04-04](../features/CTRL-04-04-diagnosis-methods.md) |
 
 ## Source
 

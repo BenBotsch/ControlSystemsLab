@@ -24,10 +24,11 @@ Accept artifacts of other repositories only after checks.
 - Quarantine, then checks of size, digest, publisher, format, usage right, time and split
 - Payload validation of units, time windows and parents after the envelope check in `examples/check_artifact.py`
 - Plugins through entry points only after a match with an approved catalogue
+- Verification of a trusted proof of origin before an approved component is resolved
 
 ## Not in scope
 
-Signature verification of the producer, which the example does not cover.
+A signing infrastructure of the producers. The example checks the envelope only.
 
 ## Acceptance
 
@@ -35,6 +36,7 @@ Signature verification of the producer, which the example does not cover.
 - [ ] The expected digest never comes from the same unverified source as the payload
 - [ ] No Python module is imported from a data manifest
 - [ ] An unknown required field or an incompatible unit blocks the import
+- [ ] A component without a verified proof of origin is not resolved
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -43,6 +45,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `tampered_artifact_rejected`
 - `unknown_schema_rejected`
 - `sealed_partition_rejected`
+- `unproven_origin_not_resolved`
 
 ## Expected artifacts
 
@@ -61,3 +64,4 @@ Chapter 3 loading components and local import test. See the [guide](../../source
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: The verification of the proof of origin moved into the scope, because chapter 3 of the guide requires it for a build.

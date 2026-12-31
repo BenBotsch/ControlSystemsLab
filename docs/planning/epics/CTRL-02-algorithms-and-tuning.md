@@ -43,6 +43,7 @@ No tuned configuration is transferred to hardware automatically.
 | [CTRL-02-10](../features/CTRL-02-10-advanced-mpc.md) | Nonlinear, economic and distributed MPC | [CTRL-01-07](../features/CTRL-01-07-coupled-tank-plants.md), [CTRL-02-04](../features/CTRL-02-04-constrained-mpc.md) |
 | [CTRL-02-11](../features/CTRL-02-11-learned-controllers.md) | Learned and fuzzy controllers | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md) |
 | [CTRL-02-12](../features/CTRL-02-12-generated-controller-configurations.md) | Study of generated controller configurations | [CTRL-02-06](../features/CTRL-02-06-tuning-study.md) |
+| [CTRL-02-13](../features/CTRL-02-13-confirmatory-statistics.md) | Confirmatory statistics of controller studies | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md), [RK-02-04](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-04-paired-statistics.md) |
 
 ## Source
 

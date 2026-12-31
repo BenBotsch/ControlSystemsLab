@@ -41,6 +41,11 @@ A team profile with queue, object storage or Kubernetes is built only when an in
 | [CTRL-07-07](../features/CTRL-07-07-observability-and-recovery.md) | Tracing, metrics and recovery exercise | [CTRL-07-02](../features/CTRL-07-02-run-persistence.md) |
 | [CTRL-07-08](../features/CTRL-07-08-release-and-report.md) | Release process and first release report | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md), [CTRL-06-01](../features/CTRL-06-01-e01-trace-export-and-import.md), [CTRL-07-01](../features/CTRL-07-01-continuous-integration.md) |
 | [CTRL-07-09](../features/CTRL-07-09-method-register-and-updates.md) | Method register and monthly source review | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md) |
+| [CTRL-07-10](../features/CTRL-07-10-benchmark-suites.md) | Benchmark suites and sealed tests | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md), [CTRL-07-01](../features/CTRL-07-01-continuous-integration.md) |
+| [CTRL-07-11](../features/CTRL-07-11-port-contracts.md) | Port contracts with fake and real adapters | [CTRL-02-01](../features/CTRL-02-01-pi-antiwindup-reference.md), [CTRL-06-02](../features/CTRL-06-02-artifact-import-check.md) |
+| [CTRL-07-12](../features/CTRL-07-12-shadow-mode.md) | Shadow mode for candidate strategies | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md), [CTRL-07-02](../features/CTRL-07-02-run-persistence.md) |
+| [CTRL-07-13](../features/CTRL-07-13-single-gpu-profile.md) | Single GPU profile | [CTRL-02-05](../features/CTRL-02-05-paired-comparison-pilot.md), [RK-02-05](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-05-resource-protocol.md) |
+| [CTRL-07-14](../features/CTRL-07-14-team-profile.md) | Team profile for parallel studies | [CTRL-07-02](../features/CTRL-07-02-run-persistence.md), [CTRL-07-04](../features/CTRL-07-04-http-api-and-mcp.md) |
 
 ## Source
 
