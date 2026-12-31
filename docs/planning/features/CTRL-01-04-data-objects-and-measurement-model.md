@@ -2,7 +2,7 @@
 id: CTRL-01-04
 title: "Data objects, measurement model and reproducible clock"
 epic: CTRL-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-02, RK-01-02]
@@ -63,3 +63,4 @@ Chapter 1 data objects, chapter 3 common development contracts. See the [guide](
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Both dependencies are done, so the status is `ready`. The implementation starts after the decision on [ADR-006](../../adr/ADR-006-researchkit-dependency.md), which proposes how ResearchKit is included.

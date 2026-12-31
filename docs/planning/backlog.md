@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. No feature is ready at the moment, and [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) is in review.
+This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready feature is [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md), and [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) is in review.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order of work.
 
@@ -13,7 +13,7 @@ Provide plants, discretisation, measurement model and replay so that every contr
 | [CTRL-01-01](features/CTRL-01-01-package-and-cpu-reference-loop.md) | Package scaffold and CPU reference loop | done | p0 | none |
 | [CTRL-01-02](features/CTRL-01-02-discretisation-and-integrators.md) | Exact step, Euler and RK4 for linear plants | done | p0 | CTRL-01-01 |
 | [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) | Reference plants PT2, dead time and spring-mass-damper | review | p1 | CTRL-01-02 |
-| [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) | Data objects, measurement model and reproducible clock | planned | p0 | CTRL-01-02, RK-01-02 |
+| [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) | Data objects, measurement model and reproducible clock | ready | p0 | CTRL-01-02, RK-01-02 |
 | [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) | Deterministic simulation loop and replay | planned | p0 | CTRL-01-04 |
 | [CTRL-01-06](features/CTRL-01-06-control-metrics.md) | Control quality metrics and limit violations | planned | p0 | CTRL-01-05 |
 | [CTRL-01-07](features/CTRL-01-07-coupled-tank-plants.md) | Nonlinear tank plants | planned | p1 | CTRL-01-05, CTRL-03-02 |
