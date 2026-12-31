@@ -10,3 +10,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-004](ADR-004-numerical-dependencies.md) | NumPy and SciPy in the domain | accepted |
 | [ADR-005](ADR-005-sampling-and-noise.md) | Conventions for sampling and noise | accepted |
 | [ADR-006](ADR-006-researchkit-dependency.md) | ResearchKit from a pinned commit | accepted |
+| [ADR-007](ADR-007-time-and-measurements.md) | Time, availability and missing values of measurements | proposed |

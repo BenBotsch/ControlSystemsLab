@@ -11,7 +11,7 @@
 | StepTrace | Reference, estimate, requested and executed action, duration, error reason |
 | SafetyReport | Invariant, smallest margin, first violation, fallback, restart |
 
-[data-objects.json](../../examples/data-objects.json) shows one configuration.
+[data-objects.json](../../examples/data-objects.json) shows one configuration. `control_case_from_json` in `domain/control_case.py` reads it into the checked objects of `domain/specs.py`, `domain/measurements.py` and `domain/records.py`. The conventions for times and missing values are in [ADR-007](../adr/ADR-007-time-and-measurements.md).
 
 ## Shared data model
 
