@@ -10,6 +10,10 @@
 ```sh
 python scripts/validate_planning.py
 python -m unittest discover -s tests
+uv run --locked pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy
 ```
 
-The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. Windows joins with the first package.
+The first two commands need Python 3.12 and no further packages. The others need [uv](https://docs.astral.sh/uv/), which installs the locked tools. CI runs the planning checks and the examples on Ubuntu and the pytest tests on Ubuntu and Windows. Lint, type checks and the installed wheel join CI with [CTRL-07-01](docs/planning/features/CTRL-07-01-continuous-integration.md).

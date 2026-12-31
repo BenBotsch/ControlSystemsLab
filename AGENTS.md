@@ -47,6 +47,10 @@ Code, documentation and commit messages are in English. Prose uses complete sent
 ```sh
 python scripts/validate_planning.py
 python -m unittest discover -s tests
+uv run --locked pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy
 ```
 
 Also run `git status` and `git diff --check` and read the complete diff.

@@ -45,7 +45,9 @@ class PlanningCheckTest(unittest.TestCase):
     def test_cycle_is_reported(self) -> None:
         first, second = self.features[0], self.features[1]
         second_id = "-".join(second.name.split("-")[:3])
-        self.assertIn("-".join(first.name.split("-")[:3]), second.read_text(encoding="utf-8").split("---")[1])
+        self.assertIn(
+            "-".join(first.name.split("-")[:3]), second.read_text(encoding="utf-8").split("---")[1]
+        )
         self.replace(first, "depends_on: [", f"depends_on: [{second_id}, ")
         self.assertTrue(any("dependency cycle" in e for e in check_planning(self.root)))
 

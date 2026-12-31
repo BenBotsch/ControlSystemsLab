@@ -4,7 +4,7 @@
 
 ControlSystemsLab asks when a more complex controller pays off against a well tuned PI controller. From the analytic plant to the real-time measurement every control decision stays reproducible with the values available at that time.
 
-> **Status.** This repository contains the plan, two tested reference scripts and example records. There is no package and no controller library yet, and nothing has been measured.
+> **Status.** This repository contains the plan, a first package with a PI loop on a PT1 plant, two reference scripts and example records. There is no controller library yet, and no study has been run.
 
 ## Try the reference loop
 
@@ -14,7 +14,14 @@ python examples/check_artifact.py
 python -m unittest discover -s tests
 ```
 
-The two examples run their assertions and print nothing when they hold. They need Python 3.12 and no further packages.
+The two examples run their assertions and print nothing when they hold. These three commands need Python 3.12 and no further packages.
+
+The package `controlsystemslab` is managed with [uv](https://docs.astral.sh/uv/). The first command installs the locked environment and needs network access once. The tests then run without it.
+
+```sh
+uv sync --locked
+uv run --offline --locked pytest
+```
 
 ## First demo
 
