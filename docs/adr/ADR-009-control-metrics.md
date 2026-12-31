@@ -1,6 +1,6 @@
 # ADR-009 Conventions for control metrics and limits
 
-Status: proposed
+Status: accepted
 
 Date: 2027-01-01
 
@@ -29,4 +29,4 @@ A different band or hold time gives a different metric that cannot be compared w
 
 ## Origin
 
-The formulas of the integrals and of the effort come from the guide. The other conventions were chosen for CTRL-01-06 and wait for a decision by the maintainer.
+The formulas of the integrals and of the effort come from the guide. The other conventions were chosen for CTRL-01-06. The maintainer accepted them on 1 January 2027.
