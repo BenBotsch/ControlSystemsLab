@@ -1,0 +1,110 @@
+{
+  "sample_time": 0.01,
+  "steps": 4000,
+  "settled_after": 25.0,
+  "environment": {
+    "numpy": "2.6.0",
+    "scipy": "1.18.1"
+  },
+  "plants": [
+    {
+      "plant": "pt1_with_dead_time",
+      "parameters": {
+        "gain": 2.0,
+        "tau": 0.5,
+        "dead_time": 0.255
+      },
+      "largest_step_response_error": 5.551115123125783e-15,
+      "overshoot": {
+        "simulated": 0.0,
+        "analytic": 0.0
+      },
+      "phase_lag_radians": [
+        {
+          "angular_frequency": 0.5,
+          "simulated": 0.37497449648623876,
+          "analytic_continuous": 0.3724786631268642,
+          "analytic_with_half_sample": 0.3749786631268642
+        },
+        {
+          "angular_frequency": 2.0,
+          "simulated": 1.3053814954807623,
+          "analytic_continuous": 1.2953981633974483,
+          "analytic_with_half_sample": 1.3053981633974483
+        },
+        {
+          "angular_frequency": 5.0,
+          "simulated": 2.4902482609269785,
+          "analytic_continuous": 2.4652899496825316,
+          "analytic_with_half_sample": 2.4902899496825315
+        }
+      ]
+    },
+    {
+      "plant": "pt2",
+      "parameters": {
+        "gain": 1.0,
+        "natural_frequency": 2.0,
+        "damping_ratio": 0.3
+      },
+      "largest_step_response_error": 5.10702591327572e-15,
+      "overshoot": {
+        "simulated": 0.3723177192599605,
+        "analytic": 0.3723261049265864
+      },
+      "phase_lag_radians": [
+        {
+          "angular_frequency": 0.5,
+          "simulated": 0.1611552578536002,
+          "analytic_continuous": 0.1586552621864014,
+          "analytic_with_half_sample": 0.16115526218640142
+        },
+        {
+          "angular_frequency": 2.0,
+          "simulated": 1.5807963172478754,
+          "analytic_continuous": 1.5707963267948966,
+          "analytic_with_half_sample": 1.5807963267948966
+        },
+        {
+          "angular_frequency": 5.0,
+          "simulated": 2.8882929835592526,
+          "analytic_continuous": 2.8632929945846817,
+          "analytic_with_half_sample": 2.8882929945846816
+        }
+      ]
+    },
+    {
+      "plant": "mass_spring_damper",
+      "parameters": {
+        "mass": 2.0,
+        "damping": 1.6,
+        "stiffness": 8.0
+      },
+      "largest_step_response_error": 6.938893903907228e-16,
+      "overshoot": {
+        "simulated": 0.5266098905969196,
+        "analytic": 0.526620599330303
+      },
+      "phase_lag_radians": [
+        {
+          "angular_frequency": 0.5,
+          "simulated": 0.10876461846806872,
+          "analytic_continuous": 0.10626486289107881,
+          "analytic_with_half_sample": 0.10876486289107881
+        },
+        {
+          "angular_frequency": 2.0,
+          "simulated": 1.5807892069329612,
+          "analytic_continuous": 1.5707963267948966,
+          "analytic_with_half_sample": 1.5807963267948966
+        },
+        {
+          "angular_frequency": 5.0,
+          "simulated": 2.9783687637049043,
+          "analytic_continuous": 2.9533711482850227,
+          "analytic_with_half_sample": 2.9783711482850226
+        }
+      ]
+    }
+  ]
+}
