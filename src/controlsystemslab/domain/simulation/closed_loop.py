@@ -120,7 +120,8 @@ class ClosedLoop:
         if ((self._fallback < self._low) | (self._fallback > self._high)).any():
             raise ValueError("fallback must be within the limits")
 
-        outputs = len(plant.output(self._state, self._executed))
+        with np.errstate(over="ignore", invalid="ignore"):
+            outputs = len(plant.output(self._state, self._executed))
         if len(setup.sensor.units) != outputs:
             raise ValueError(f"sensor has {len(setup.sensor.units)} units for {outputs} outputs")
         if len(checked_units(setup.action_units)) != plant.input_size:
@@ -156,8 +157,14 @@ class ClosedLoop:
         """Output with its disturbances but without sensor noise, for the scorer.
 
         A feedthrough shows the previous action, as in the measurement.
+
+        Raises:
+            FloatingPointError: If the output is not finite.
         """
-        exact = self._setup.plant.output(self._state, self._plant_input)
+        with np.errstate(over="ignore", invalid="ignore"):
+            exact = self._setup.plant.output(self._state, self._plant_input)
+        if not np.isfinite(exact).all():
+            raise FloatingPointError(f"the output is not finite in tick {self._tick}")
         elapsed = (self._tick * self._period).total_seconds()
         return exact + self._disturbance("output", len(exact), elapsed)
 
@@ -174,7 +181,7 @@ class ClosedLoop:
         Raises:
             ValueError: If the run is over, the clock has another sample time or an
                 observer or controller returns a wrong size.
-            FloatingPointError: If the state stops being finite.
+            FloatingPointError: If the state or the output stops being finite.
         """
         tick = self._tick
         if tick >= self.steps:

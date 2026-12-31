@@ -63,7 +63,8 @@ Chapter 1 CPU reference and metrics. See the [guide](../../source/ControlSystems
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Completed after a second comparison with the guide.
-- 2027-01-01: Implemented the formulas in `metrics.py`, the metric records and their comparison in `scores.py` and the scorer in `score_run.py`. The conventions are proposed in [ADR-009](../../adr/ADR-009-control-metrics.md). The status stays `planned`, because the planning check permits `review` only after CTRL-01-05 is done. CI has not run on GitHub yet.
+- 2027-01-01: Implemented the formulas in `metrics.py`, the metric records and their comparison in `scores.py` and the scorer in `score_run.py`. The conventions are in [ADR-009](../../adr/ADR-009-control-metrics.md). The status stays `planned`, because the planning check permits `review` only after CTRL-01-05 is done. CI has not run on GitHub yet.
+- 2027-01-01: The maintainer accepted [ADR-009](../../adr/ADR-009-control-metrics.md).
 
 ### State of the acceptance criteria
 
@@ -82,11 +83,16 @@ The checks ran on Windows 11 with Python 3.12, NumPy 2.6.0 and SciPy 1.18.1.
 | Command | Result |
 |---|---|
 | `uv run --locked pytest -q tests/unit/test_control_metrics.py` before the implementation | Failed during the import of the new modules, as expected |
-| `uv run --locked pytest -q`, run in two parallel parts | 370 passed, 1 deselected, 6 subtests passed |
+| `uv run --locked pytest -q`, run in two parallel parts | 373 passed, 1 deselected, 6 subtests passed |
+| The same tests with Python 3.13.14 in a separate environment | 373 passed, 1 deselected, 6 subtests passed |
 | `uv run --locked pytest -q -m network` | 1 passed |
 | `uv run --locked ruff check .`, `ruff format --check .` and `mypy` | No findings |
 
 IAE and effort of a run agree with the reference loop of CTRL-01-01 within 1e-12. Sixteen deliberate errors in copies of the source were detected. They concerned the formulas, the band, the hold time, the comparison, the status, the limits and the reference output.
+
+### Negative findings
+
+A review before the first push found three errors, and each has a regression test now. The horizon was a product of binary fractions, so runs of 0.3 seconds with different sample times were not comparable. A run was scored with the sample time of another setup without a warning, which halved its IAE in the example. An output that is not finite ended a run with a ValueError instead of the FloatingPointError of a state. The same agent wrote and reviewed the code, so this was no independent review.
 
 ### Changes of shared interfaces
 

@@ -516,3 +516,28 @@ def test_setup_and_run_must_belong_together() -> None:
 
     with pytest.raises(ValueError, match="set points"):
         score_run(setup(set_points=np.ones((100, 1))), run, PLAN, run_id=RUN)
+
+
+def test_the_same_duration_is_comparable_for_another_sample_time() -> None:
+    # In binary fractions 3 * 0.1 differs from 30 * 0.01.
+    scores = []
+    for sample_time, steps in ((0.1, 3), (0.01, 30)):
+        configuration = setup(
+            plant=discretise(pt1(gain=1.0, tau=2.0), sample_time),
+            sample_time=sample_time,
+            set_points=np.ones((steps, 1)),
+        )
+        run = run_study(configuration, SimulatedClock(START, sample_time=sample_time))
+        plan = ScoringPlan(band=0.02, hold=0.1)
+        scores.append(score_run(configuration, run, plan, run_id=RUN).scores[0])
+        assert failed_report(configuration, plan, run_id=RUN, reason="x").scores[0].horizon == 0.3
+
+    assert difference(*scores) is not None
+
+
+def test_a_run_with_another_sample_time_is_rejected() -> None:
+    run = run_study(setup(), SimulatedClock(START, sample_time=0.1))
+    other = setup(plant=discretise(pt1(gain=1.0, tau=2.0), 0.05), sample_time=0.05)
+
+    with pytest.raises(ValueError, match="sample time"):
+        score_run(other, run, PLAN, run_id=RUN)

@@ -13,7 +13,7 @@ from bb_contracts import Quantity, RunId
 
 from controlsystemslab.application.run_study import StudyRun
 from controlsystemslab.domain.arrays import Vector
-from controlsystemslab.domain.checks import checked_count
+from controlsystemslab.domain.checks import checked_count, exact_duration
 from controlsystemslab.domain.metrics import (
     UndefinedMetricError,
     checked_window,
@@ -104,11 +104,16 @@ def score_run(setup: LoopSetup, run: StudyRun, plan: ScoringPlan, *, run_id: Run
     step response and the limits also use the output after the last decision.
 
     Raises:
-        ValueError: If the plan does not fit the setup or the run has other set points.
+        ValueError: If the plan does not fit the setup or the run has other set points or
+            another sample time.
     """
     specs = _metric_specs(setup, plan)
     if not np.array_equal([known.set_point for known in run.inputs], np.asarray(setup.set_points)):
         raise ValueError("the run has other set points than the setup")
+    period = exact_duration("sample_time", setup.sample_time)
+    times = [known.decided_at.moment for known in run.inputs]
+    if any(time - times[0] != tick * period for tick, time in enumerate(times)):
+        raise ValueError(f"the run has another sample time than {setup.sample_time}")
     outputs = run.reference_outputs[:, plan.output]
     set_points = np.asarray(setup.set_points, dtype=np.float64)[:, plan.set_point]
     actions = np.array([trace.action.executed[plan.action] for trace in run.traces])
@@ -144,7 +149,7 @@ def score_run(setup: LoopSetup, run: StudyRun, plan: ScoringPlan, *, run_id: Run
             lambda y, r: steady_state_error(r - y, sample_time=dt, band=plan.band, window=plan.hold)
         ),
     }
-    horizon = len(set_points) * dt
+    horizon = _horizon(setup)
     return ScoreReport(
         safety=tuple(_check_limit(setup, run, limit) for limit in plan.output_limits),
         scores=tuple(
@@ -164,7 +169,7 @@ def failed_report(
     Raises:
         ValueError: If the plan does not fit the setup or the reason is no valid name.
     """
-    horizon = np.shape(setup.set_points)[0] * setup.sample_time
+    horizon = _horizon(setup)
     return ScoreReport(
         safety=None,
         scores=tuple(
@@ -172,6 +177,13 @@ def failed_report(
             for spec in _metric_specs(setup, plan)
         ),
     )
+
+
+def _horizon(setup: LoopSetup) -> float:
+    """Return the duration without the rounding of 3 * 0.1, so equal ones are equal."""
+    period = exact_duration("sample_time", setup.sample_time)
+    decisions: int = np.shape(setup.set_points)[0]
+    return (decisions * period).total_seconds()
 
 
 def _metric_specs(setup: LoopSetup, plan: ScoringPlan) -> tuple[MetricSpec, ...]:

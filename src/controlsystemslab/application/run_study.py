@@ -47,7 +47,7 @@ def run_study(
 
     Raises:
         ValueError: If the setup is inconsistent or the clock has another sample time.
-        FloatingPointError: If the state stops being finite.
+        FloatingPointError: If the state or the output stops being finite.
     """
     loop = ClosedLoop(setup, timer=timer)
     states, outputs = [loop.state], [loop.output]

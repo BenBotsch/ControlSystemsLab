@@ -493,3 +493,10 @@ def test_a_state_that_is_not_finite_is_reported() -> None:
 def test_a_failure_needs_a_reason_that_fits_the_record(reason: str) -> None:
     with pytest.raises(ValueError, match="reason"):
         NoActionError(reason)
+
+
+def test_an_output_that_is_not_finite_ends_the_run_like_a_state() -> None:
+    plant = discretise(linear_system([[0.0]], [[1.0]], [[1e10]]), 0.1)
+
+    with pytest.raises(FloatingPointError, match="output"):
+        run(setup(plant=plant, initial_state=[1e300]))
