@@ -13,7 +13,7 @@ The existing Quadro RTX 4000 and RTX 3050 are profiled one by one, and their mem
 
 ## Windows and Linux
 
-Use pathlib, UTF-8, UTC and path resolution through configuration. WSL2 data with many small files stays in the Linux file system. CPU contract tests run on Windows and Ubuntu. GPU performance is compared only within a fixed machine class. C++20, CMake, Conan and ONNX are used only when an inference need is shown. A native port compares preprocessing, input and output tensors with a documented tolerance.
+Use pathlib, UTF-8, UTC and path resolution through configuration. WSL2 data with many small files stays in the Linux file system. CPU contract tests run on Windows and Ubuntu. GPU performance is compared only within a fixed machine class. The controller core in C++20 with CMake and Conan is a fixed part of the plan. ONNX is used only when an inference need is shown. A native port compares preprocessing, input and output tensors with a documented tolerance.
 
 ## Threat model
 

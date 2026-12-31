@@ -38,7 +38,7 @@ For the real Cascaded Tanks data a model is first estimated from recorded inputs
 
 | Method | Model assumption and concept | Controlled comparison |
 |---|---|---|
-| P, PI, PD, PID | Actuator limits, anti-windup, filtered derivative on the measurement | Sense of rotation, set point step, load step, saturation |
+| P, PI, PD, PID | Actuator limits, anti-windup, filtered derivative on the measurement | Direction of action, set point step, load step, saturation |
 | On-off, cascade, feedforward, Smith predictor | Hysteresis, separate time scales, known disturbance or dead time model | Lower switching frequency and dead time error |
 | State feedback, LQR, LQG | Linear model, estimation with incomplete measurement | Ideal and estimated states labelled separately |
 | MPC, NMPC, economic and distributed MPC | Explicit constraints, forecasts and solver budget | Same preview, deadline overrun, fallback action |

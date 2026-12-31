@@ -30,7 +30,8 @@ Optimisation-based control.
 
 ## Acceptance
 
-- [ ] Sense of rotation, set point step, load step and saturation are tested
+- [ ] Direct and reverse action are supported, and a test checks that the sign of the actuator value fits the plant
+- [ ] Set point step, load step and saturation are tested
 - [ ] Hysteresis lowers the switching frequency
 - [ ] The Smith predictor is also tested with a wrong dead time
 - [ ] A mode change causes no avoidable jump
@@ -61,3 +62,4 @@ Chapter 1 section CTRL-02. See the [guide](../../source/ControlSystemsLab.md).
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Completed after a second comparison with the guide.
+- 2026-12-31: The maintainer decided open point 10. "Drehsinn" means the direction of action of the controller.
