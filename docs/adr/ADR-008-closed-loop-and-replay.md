@@ -1,6 +1,6 @@
 # ADR-008 Order, fallback and replay of the closed loop
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -25,4 +25,4 @@ A controller that is too slow for its sample time is visible in the record only.
 
 ## Origin
 
-The conventions were chosen for CTRL-01-05. The maintainer has not confirmed them yet.
+The conventions were chosen for CTRL-01-05. The maintainer accepted them on 1 January 2027.

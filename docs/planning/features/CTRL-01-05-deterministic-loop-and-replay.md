@@ -7,7 +7,7 @@ priority: p0
 owner: unassigned
 depends_on: [CTRL-01-04]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-01-05 Deterministic simulation loop and replay
@@ -57,7 +57,8 @@ Chapter 1 leading question and section CTRL-01. See the [guide](../../source/Con
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
-- 2026-12-31: Implemented the loop in `closed_loop.py`, the interfaces of observer and controller in `roles.py` and the use case with the comparison of two runs in `run_study.py`. The status stays `planned`, because the planning check permits `review` only after CTRL-01-04 is done. CI has not run on GitHub yet, and [ADR-008](../../adr/ADR-008-closed-loop-and-replay.md) is only proposed.
+- 2026-12-31: Implemented the loop in `closed_loop.py`, the interfaces of observer and controller in `roles.py` and the use case with the comparison of two runs in `run_study.py`. The status stays `planned`, because the planning check permits `review` only after CTRL-01-04 is done. CI has not run on GitHub yet.
+- 2027-01-01: The maintainer accepted [ADR-001](../../adr/ADR-001-available-information.md) and [ADR-008](../../adr/ADR-008-closed-loop-and-replay.md).
 
 ### State of the acceptance criteria
 
