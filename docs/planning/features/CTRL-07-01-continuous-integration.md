@@ -2,7 +2,7 @@
 id: CTRL-07-01
 title: "Continuous integration for Windows and Linux"
 epic: CTRL-07
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]
@@ -35,8 +35,8 @@ GPU runs and real cases in pull requests. Unreviewed external pull requests on p
 
 ## Acceptance
 
-- [ ] CI installs the built package on Windows and Ubuntu
-- [ ] A separate job proves that no local workspace import hides a missing wheel
+- [x] CI installs the built package on Windows and Ubuntu
+- [x] A separate job proves that no local workspace import hides a missing wheel
 - [x] The domain imports no vendor SDK
 - [x] No workflow passes all secrets on to a reusable workflow
 
@@ -70,8 +70,8 @@ Chapter 6 CI/CD. See the [guide](../../source/ControlSystemsLab.md).
 
 | Criterion | State | Evidence |
 |---|---|---|
-| CI installs the built package on Windows and Ubuntu | Partial | `test_clean_wheel_install` passed on Windows. The job `wheel` has not run on GitHub yet |
-| A separate job excludes local workspace imports | Partial | The job `wheel` never installs the project. The same steps passed on Windows in an environment in which `import controlsystemslab` fails |
+| CI installs the built package on Windows and Ubuntu | Met | `test_clean_wheel_install` passed in the job `wheel` on both systems, see the CI run below |
+| A separate job excludes local workspace imports | Met | The job `wheel` never installs the project and passed on both systems, see the CI run below. Locally `import controlsystemslab` fails in the same environment |
 | The domain imports no vendor SDK | Met | `test_domain_import_boundary` |
 | A shared contract runs the consumer suites | Moved | This repository has no shared contract and no registered consumer. The criterion belongs to [CTRL-06-01](CTRL-06-01-e01-trace-export-and-import.md) since the decision on [open point 11](../open-points.md) |
 | No workflow passes on all secrets | Met | `test_workflows_follow_the_rules`, which also checks pinned actions and the default permission |
@@ -100,3 +100,7 @@ The package has no runtime dependency, so the SBOM lists no component yet. The c
 ### Definition of done
 
 Results, data, models, baselines, migration and rights are not concerned because this feature publishes no result and changes no contract.
+
+### CI run
+
+- 2026-12-31: The [CI run 53047046568](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53047046568) on commit `254739f` succeeded and was started by the push. The built wheel was installed on `ubuntu-24.04` with Python 3.12.3 and on `windows-2025` with Python 3.12.10. The dependency check found no known vulnerability, and the SBOM with NumPy and SciPy was stored until 30 January 2027. uv marks the export of the SBOM as experimental. The status is `done`.

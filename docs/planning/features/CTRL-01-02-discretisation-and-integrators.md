@@ -2,7 +2,7 @@
 id: CTRL-01-02
 title: "Exact step, Euler and RK4 for linear plants"
 epic: CTRL-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]
@@ -112,3 +112,7 @@ The usual formula of Van Loan for the process noise contains growing exponential
 ### Definition of done
 
 Data rights, a model card, migration and a comparison of controllers are not concerned because this feature has no external data, no trained model, no earlier interface and no candidate. Cancellation and memory limit are not concerned because a run has a fixed number of steps.
+
+### CI run
+
+- 2026-12-31: The [CI run 53047046568](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53047046568) on commit `254739f` succeeded. 87 tests passed on `ubuntu-24.04` with Python 3.12.3 and on `windows-2025` with Python 3.12.10, and the wheel installed its dependencies on both. The maintainer accepted ADR-005. The status is `done`.

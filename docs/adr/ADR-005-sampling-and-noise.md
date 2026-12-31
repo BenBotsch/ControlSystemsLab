@@ -1,6 +1,6 @@
 # ADR-005 Conventions for sampling and noise
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -22,4 +22,4 @@ A different sample time keeps the statistics of the state of a linear plant. An 
 
 ## Origin
 
-The conventions were chosen for CTRL-01-02. The maintainer has not confirmed them yet.
+The conventions were chosen for CTRL-01-02. The maintainer accepted them on 31 December 2026.

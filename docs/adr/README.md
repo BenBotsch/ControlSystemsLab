@@ -8,4 +8,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-002](ADR-002-ports-and-adapters.md) | Modular monolith with ports and adapters | proposed |
 | [ADR-003](ADR-003-simulation-first.md) | Simulation before hardware | proposed |
 | [ADR-004](ADR-004-numerical-dependencies.md) | NumPy and SciPy in the domain | accepted |
-| [ADR-005](ADR-005-sampling-and-noise.md) | Conventions for sampling and noise | proposed |
+| [ADR-005](ADR-005-sampling-and-noise.md) | Conventions for sampling and noise | accepted |

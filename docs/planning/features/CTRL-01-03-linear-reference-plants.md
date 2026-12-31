@@ -2,7 +2,7 @@
 id: CTRL-01-03
 title: "Reference plants PT2, dead time and spring-mass-damper"
 epic: CTRL-01
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [CTRL-01-02]
