@@ -11,3 +11,6 @@ Findings from deriving the plan out of the guide on 31 December 2026. The mainta
 | 5 | Interfaces, delivery and operations belong to no epic of the guide | They are collected in CTRL-07, which was added here |
 | 6 | DefenceLab, CyberSecurityLab and DynamicsKit are planned names | Features do not depend on them |
 | 7 | No address in the guide has been checked | [register.md](../research/register.md) marks every entry as unreviewed |
+| 8 | Chapter 3 says that shared libraries need not be published for the first working state and that contracts start in the first user project. CTRL-01-04, CTRL-02-01, CTRL-02-05 and CTRL-06-01 depend on ResearchKit instead | The dependencies stay, because a second implementation would duplicate ResearchKit. CTRL-01-01 to CTRL-01-03 need nothing from it. See point 2 for the version range |
+| 9 | Chapter 6 limits C++20, CMake, Conan and ONNX to a shown inference need. Chapter 1 and the epic table plan a C++ core for CTRL-05 without that condition | CTRL-05-03 follows chapter 1 |
+| 10 | The plant table tests "Drehsinn", translated as sense of rotation. It may mean the direction of action of the controller | CTRL-02-02 keeps the literal translation |

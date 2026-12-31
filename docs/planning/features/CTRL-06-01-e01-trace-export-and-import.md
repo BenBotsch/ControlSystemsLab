@@ -23,6 +23,7 @@ Let other repositories consume an example without knowing the working directory 
 - Trace format portfolio.trace@1 with episode, event, occurrence and observation time, interval, measurements, quality, partition, rights and parents
 - Manifest with the further events and the time axis
 - External contract tests
+- Export of technical metadata only, as a redacted event stream
 
 ## Not in scope
 
@@ -34,6 +35,7 @@ Supply evaluation and telemetry delay analysis. They belong to the consumers.
 - [ ] Control does not use the late measurement at 00:30
 - [ ] Times are UTC and the interval includes its start and excludes its end
 - [ ] A consumer reads the example without the producer checkout
+- [ ] The metadata export contains no redacted field
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -42,6 +44,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `late_value_not_used_early`
 - `e01_round_trip`
 - `consumer_contract`
+- `metadata_export_is_redacted`
 
 ## Expected artifacts
 
@@ -61,3 +64,4 @@ Chapter 3 scenario E01, chapter 7 pull request 4. See the [guide](../../source/C
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

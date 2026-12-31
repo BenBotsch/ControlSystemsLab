@@ -24,6 +24,10 @@ Publish a result that can be reproduced.
 - Report from `docs/research/report-template.md`
 - Data card, model card, CITATION.cff, architecture diagram and short demo
 - Short English release description with architecture, demo, result file and limits
+- Version manifest of each release with source repository, commit, release, media type, schema, hash, rights class and parents
+- A new metric revision for a corrected denominator, with both variants recomputed
+- A bridge run with the old reference for a new dataset
+- Cost and run time limit of the release job
 
 ## Not in scope
 
@@ -34,6 +38,8 @@ Automatic publication or push.
 - [ ] Every published value links a command and a result file
 - [ ] Unmeasured values are marked as unmeasured
 - [ ] Rollback to the previous artifact version is tested
+- [ ] Each release ships its version manifest
+- [ ] A release meets all points of the definition of done
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -41,6 +47,8 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `report_has_command_and_file`
 - `rollback_previous_version`
+- `release_has_manifest`
+- `metric_revision_recomputes_both`
 
 ## Expected artifacts
 
@@ -60,3 +68,4 @@ Chapters 5, 6 and 7. See the [guide](../../source/ControlSystemsLab.md).
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

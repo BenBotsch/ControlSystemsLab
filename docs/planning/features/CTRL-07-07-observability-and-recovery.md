@@ -24,6 +24,9 @@ Find the cause of a failed run and restore results.
 - Prometheus metrics without case IDs as labels
 - Retries with bounded backoff and jitter for transient network errors only
 - Monthly restore of a mini study from data manifest and artifact archive
+- Span attributes run ID, component ID, duration, size class and error code
+- Metrics for queue length, attempts, error rates, resources and latency
+- An explicit fallback as a variant of its own
 
 ## Not in scope
 
@@ -34,6 +37,7 @@ Silent replacement of an unavailable model in a running benchmark.
 - [ ] Data, model, policy and infrastructure errors are distinguishable
 - [ ] No case text appears in span names
 - [ ] The restore exercise reproduces the mini study
+- [ ] An explicit fallback appears as its own variant in the results
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -41,6 +45,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `no_case_text_in_spans`
 - `restore_mini_study`
+- `fallback_is_own_variant`
 
 ## Expected artifacts
 
@@ -57,3 +62,4 @@ Chapter 6 observability and recovery. See the [guide](../../source/ControlSystem
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

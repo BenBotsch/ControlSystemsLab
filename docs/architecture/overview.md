@@ -63,6 +63,8 @@ flowchart TD
     M --> B
 ```
 
+A plant implements a continuous derivative or a discrete step.
+
 ## Design decisions
 
 | Problem | Pattern | Implementation and acceptance test |

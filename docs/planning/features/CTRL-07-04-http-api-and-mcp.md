@@ -22,6 +22,7 @@ Expose the use cases without duplicating logic.
 
 - `POST /v1/runs` with an idempotency key, `GET /v1/runs/{id}`, `POST /v1/comparisons`
 - FastAPI and optional MCP tools for reading and comparing
+- Unique key, atomic commit and idempotent consumer
 
 ## Not in scope
 
@@ -32,6 +33,7 @@ Writing access through MCP.
 - [ ] A repeated job delivery yields exactly one publication
 - [ ] Incompatible protocols are refused with status 409
 - [ ] A second test identity cannot read a foreign case or artifact
+- [ ] API and MCP tools accept no free shell command, URL or SQL statement
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -40,6 +42,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `idempotent_run`
 - `incompatible_protocol_409`
 - `foreign_access_denied`
+- `free_command_parameter_refused`
 
 ## Expected artifacts
 
@@ -56,3 +59,4 @@ Chapter 3 common development contracts and chapter 6. See the [guide](../../sour
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

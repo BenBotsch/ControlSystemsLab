@@ -25,6 +25,8 @@ Answer the leading question for the first time. This is the second half of the t
 - Protocol, metrics and splits under `protocols/primary/v1/`
 - Hypothesis, exclusions, minimum improvement and maximum acceptable harm fixed before the first result
 - A run with model error, so that the plant differs from the model the controller was designed for
+- Measurement noise with a stated level
+- Control effort J_u as the economic side of the leading question. Monetary costs stay with DigitalTwinRL
 
 ## Not in scope
 
@@ -39,6 +41,9 @@ A release claim on a sealed holdout.
 - [ ] Unresolvable resources block the run
 - [ ] Deterministic strategies count independent scenarios only
 - [ ] The model error is stated and both strategies are scored with and without it
+- [ ] Baseline and candidate run in the same run context
+- [ ] Paired difference and uncertainty are judged together with a resource budget fixed in advance
+- [ ] Raw results and negative findings are kept
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -47,6 +52,8 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `aborted_episode_stays_in_denominator`
 - `unresolved_digest_blocks_run`
 - `paired_resampling_uses_same_groups`
+- `noise_level_recorded`
+- `raw_results_retained`
 
 ## Expected artifacts
 
@@ -68,3 +75,4 @@ Chapter 5, chapter 7 pull request 3. See the [guide](../../source/ControlSystems
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Added the model error of the leading question to the scope.
+- 2026-12-31: Completed after a second comparison with the guide.

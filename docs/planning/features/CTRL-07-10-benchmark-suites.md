@@ -25,6 +25,8 @@ Separate installation checks, regression, development and final statements.
 - Suite development with logged runs on train and dev data
 - Suite release on an untouched holdout in a controlled job
 - Suite external with another source, time, site, generator or climate
+- Test data on an isolated volume that only the scorer reads, with hash and group checks
+- Scheduled development runs on a controlled runner that reuse unchanged expensive features from validated caches
 
 ## Not in scope
 
@@ -35,6 +37,7 @@ New scientific claims from a public test with published labels.
 - [ ] The smoke suite runs without network on every pull request
 - [ ] The holdout is read by the scorer in the release job only
 - [ ] An inspected faulty test case moves to the next development set and the old evaluation is kept
+- [ ] A deliberately overlapping ID blocks the run
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -59,3 +62,4 @@ Chapter 5 suites. See the [guide](../../source/ControlSystemsLab.md).
 ## History
 
 - 2026-12-31: Added after a comparison of the guide with the backlog. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

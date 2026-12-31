@@ -16,7 +16,7 @@ Provide plants, discretisation, measurement model and replay so that every contr
 | [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) | Data objects, measurement model and reproducible clock | planned | p0 | CTRL-01-02, RK-01-02 |
 | [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) | Deterministic simulation loop and replay | planned | p0 | CTRL-01-04 |
 | [CTRL-01-06](features/CTRL-01-06-control-metrics.md) | Control quality metrics and limit violations | planned | p0 | CTRL-01-05 |
-| [CTRL-01-07](features/CTRL-01-07-coupled-tank-plants.md) | Nonlinear tank plants | planned | p1 | CTRL-01-05 |
+| [CTRL-01-07](features/CTRL-01-07-coupled-tank-plants.md) | Nonlinear tank plants | planned | p1 | CTRL-01-05, CTRL-03-02 |
 | [CTRL-01-08](features/CTRL-01-08-laboratory-plants.md) | Motor, thermal and unstable plants | planned | p2 | CTRL-01-07 |
 | [CTRL-01-09](features/CTRL-01-09-battery-and-building-plants.md) | Battery, chemical process and building plants | planned | p2 | CTRL-01-06, CTRL-01-07 |
 
@@ -28,7 +28,7 @@ Compare classical, optimising, robust, adaptive, nonlinear and learned controlle
 |---|---|---|---|---|
 | [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md) | Loader, data manifest and reference strategy pi_antiwindup | planned | p0 | CTRL-01-05, RK-01-06 |
 | [CTRL-02-02](features/CTRL-02-02-pid-family-and-classic-structures.md) | PID family and classic control structures | planned | p1 | CTRL-02-01 |
-| [CTRL-02-03](features/CTRL-02-03-state-feedback-lqr-lqg.md) | State feedback, LQR and LQG | planned | p1 | CTRL-02-01, CTRL-04-01 |
+| [CTRL-02-03](features/CTRL-02-03-state-feedback-lqr-lqg.md) | State feedback, LQR and LQG | planned | p1 | CTRL-02-01, CTRL-04-01, CTRL-02-04 |
 | [CTRL-02-04](features/CTRL-02-04-constrained-mpc.md) | Constrained MPC with solver budget and fallback | planned | p0 | CTRL-02-01 |
 | [CTRL-02-05](features/CTRL-02-05-paired-comparison-pilot.md) | Paired pilot study of PI and MPC | planned | p0 | CTRL-02-04, CTRL-01-06, RK-02-04 |
 | [CTRL-02-06](features/CTRL-02-06-tuning-study.md) | Tuning methods under equal budgets | planned | p1 | CTRL-02-05 |
@@ -75,7 +75,7 @@ Guard an experimental controller with an independent monitor and a conservative 
 |---|---|---|---|---|
 | [CTRL-05-01](features/CTRL-05-01-simplex-safety-monitor.md) | Simplex monitor and fallback controller | planned | p1 | CTRL-02-01 |
 | [CTRL-05-02](features/CTRL-05-02-temporal-requirements.md) | Temporal requirements with RTAMT | planned | p1 | CTRL-05-01 |
-| [CTRL-05-03](features/CTRL-05-03-cpp-core-and-bindings.md) | C++20 controller core with Python bindings | planned | p1 | CTRL-02-01 |
+| [CTRL-05-03](features/CTRL-05-03-cpp-core-and-bindings.md) | C++20 controller core with Python bindings | planned | p1 | CTRL-02-01, CTRL-05-01 |
 | [CTRL-05-04](features/CTRL-05-04-timing-and-numeric-formats.md) | Timing tests and numeric formats | planned | p1 | CTRL-05-03 |
 | [CTRL-05-05](features/CTRL-05-05-formal-analysis.md) | Lyapunov, barrier and reachability analysis | planned | p2 | CTRL-05-02 |
 | [CTRL-05-06](features/CTRL-05-06-laboratory-hardware.md) | Optional laboratory hardware with independent shutdown | idea | p3 | CTRL-05-04 |

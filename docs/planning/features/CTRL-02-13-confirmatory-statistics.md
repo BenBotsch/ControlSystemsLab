@@ -25,6 +25,7 @@ Apply the shared statistics of ResearchKit to studies with several comparisons o
 - Full recomputation of non-additive metrics on each draw
 - Technical aborts, abstentions and wrong results reported separately with coverage
 - Effect size, interval and number of cases, and single results when groups are few
+- Sample size planned from the spread of a pilot with several seeds and the smallest relevant difference
 
 ## Not in scope
 
@@ -35,6 +36,7 @@ An own implementation of methods that ResearchKit provides.
 - [ ] Planned cases stay in the denominator
 - [ ] A study with several confirmatory comparisons reports corrected values
 - [ ] Dependent time series are resampled in blocks
+- [ ] A confirmatory study states its sample size and what the size rests on
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -42,6 +44,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `holm_applied_to_confirmatory_set`
 - `blocks_used_for_time_series`
+- `sample_size_plan_recorded`
 
 ## Expected artifacts
 
@@ -59,3 +62,4 @@ Chapter 5 statistics. See the [guide](../../source/ControlSystemsLab.md).
 ## History
 
 - 2026-12-31: Added after a comparison of the guide with the backlog. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

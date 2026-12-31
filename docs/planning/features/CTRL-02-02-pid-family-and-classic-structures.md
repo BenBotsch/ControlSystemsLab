@@ -34,6 +34,7 @@ Optimisation-based control.
 - [ ] Hysteresis lowers the switching frequency
 - [ ] The Smith predictor is also tested with a wrong dead time
 - [ ] A mode change causes no avoidable jump
+- [ ] Reset, hold and return behave by their stated rules
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -42,6 +43,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `derivative_on_measurement`
 - `bumpless_transfer`
 - `smith_with_dead_time_error`
+- `reset_hold_return`
 
 ## Expected artifacts
 
@@ -58,3 +60,4 @@ Chapter 1 section CTRL-02. See the [guide](../../source/ControlSystemsLab.md).
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

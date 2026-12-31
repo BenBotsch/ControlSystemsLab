@@ -27,6 +27,8 @@ Turn the threat model into tests.
 - Data classes public, synthetic-reviewed, restricted and sensitive
 - Model artifacts from permitted versioned sources, Safetensors preferred, no uncontrolled code execution
 - Cache keys that contain schema, data, rights scope, model, code and parameters
+- System rules separate from sources and no tool rights in the extractor
+- No network rights for the isolated decoder
 
 ## Not in scope
 
@@ -39,6 +41,8 @@ Processing of sensitive or personal data, which stays disabled.
 - [ ] An unknown package supplier is rejected
 - [ ] Data of unknown origin stays blocked
 - [ ] A role change or a new model forces a separate cache entry
+- [ ] A document with a foreign instruction changes no permission
+- [ ] A broken media file or archive leads to a controlled error
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -46,6 +50,8 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `marker_not_in_logs`
 - `damaged_artifact_stops_import`
+- `foreign_instruction_changes_nothing`
+- `broken_file_controlled_error`
 
 ## Expected artifacts
 
@@ -64,3 +70,4 @@ Chapter 6 threat model. See the [guide](../../source/ControlSystemsLab.md).
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Added the threat model rows on model artifacts and poisoned caches.
+- 2026-12-31: Completed after a second comparison with the guide.

@@ -25,6 +25,8 @@ Accept artifacts of other repositories only after checks.
 - Payload validation of units, time windows and parents after the envelope check in `examples/check_artifact.py`
 - Plugins through entry points only after a match with an approved catalogue
 - Verification of a trusted proof of origin before an approved component is resolved
+- A new major schema is read only through a tested migration adapter
+- The importer validates the schema first, then foreign keys and invariants across domains
 
 ## Not in scope
 
@@ -37,6 +39,8 @@ A signing infrastructure of the producers. The example checks the envelope only.
 - [ ] No Python module is imported from a data manifest
 - [ ] An unknown required field or an incompatible unit blocks the import
 - [ ] A component without a verified proof of origin is not resolved
+- [ ] A new major schema without a tested adapter is refused
+- [ ] A broken foreign key is reported after a valid schema check
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -46,6 +50,8 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `unknown_schema_rejected`
 - `sealed_partition_rejected`
 - `unproven_origin_not_resolved`
+- `major_schema_needs_adapter`
+- `schema_before_references`
 
 ## Expected artifacts
 
@@ -65,3 +71,4 @@ Chapter 3 loading components and local import test. See the [guide](../../source
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: The verification of the proof of origin moved into the scope, because chapter 3 of the guide requires it for a build.
+- 2026-12-31: Completed after a second comparison with the guide.

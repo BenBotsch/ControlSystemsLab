@@ -40,7 +40,7 @@ The data classes `public`, `synthetic-reviewed`, `restricted` and `sensitive` ar
 4. **Release.** A manual start for protected holdouts, result review, artifact attestation, changelog and reproducible report generation. Confidential files are never pushed automatically. Cost and run time are limited.
 5. **After a release.** Test the rollback to the previous artifact version. Changed sources and software states are new candidates. A scheduled update opens a reviewable change proposal when needed.
 
-[GitHub recommends pinning actions to full commit SHAs](https://docs.github.com/en/actions/reference/security/secure-use). The default permission is `contents: read`, and write and OIDC rights exist only in release jobs that need them. Reusable workflows are referenced immutably too. The repositories hold no long-lived publishing tokens. [MLflow dataset tracking](https://mlflow.org/docs/latest/dataset) may record datasets while the canonical manifests stay portable.
+[GitHub recommends pinning actions to full commit SHAs](https://docs.github.com/en/actions/reference/security/secure-use). The default permission is `contents: read`, and write and OIDC rights exist only in release jobs that need them. Reusable workflows are referenced immutably too. The repositories hold no long-lived publishing tokens. [MLflow dataset tracking](https://mlflow.org/docs/latest/dataset) records the dataset reference, while the canonical manifests stay in the portable format.
 
 ## Observability and recovery
 

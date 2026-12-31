@@ -23,7 +23,8 @@ Run research with neural models on one 8 GB card and report its limits.
 - PyTorch and a model cache, with llama.cpp or Ollama only when a study needs a language model
 - Quadro RTX 4000 and RTX 3050 profiled one by one without planning shared memory
 - Small batches, frozen encoders, LoRA or QLoRA and gradient accumulation first
-- Cold start, p50 and p95, peak RAM and VRAM and model size
+- Cold start reported separately, fixed warm-up and GPU synchronisation before timing
+- p50 and p95, throughput, peak RAM and VRAM, tokens, model size and cost per successful case
 
 ## Not in scope
 
@@ -34,12 +35,14 @@ A promise that a certain model variant runs on 8 GB.
 - [ ] An out-of-memory error appears in the result as a resource failure
 - [ ] Performance is compared within one machine class only
 - [ ] The CPU demo still runs without a GPU
+- [ ] Compared runs use the same warm-up, parallelism and batch size
 
 The [definition of done](../definition-of-done.md) applies as well.
 
 ## Tests
 
 - `out_of_memory_recorded_as_failure`
+- `comparison_uses_equal_settings`
 
 ## Expected artifacts
 
@@ -57,3 +60,4 @@ Chapter 6 profiles and hardware. See the [guide](../../source/ControlSystemsLab.
 ## History
 
 - 2026-12-31: Added after a comparison of the guide with the backlog. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.

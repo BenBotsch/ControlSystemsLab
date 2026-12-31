@@ -18,7 +18,7 @@ The two examples run their assertions and print nothing when they hold. They nee
 
 ## First demo
 
-A PT1 process with a limited actuator, measurement noise and model error is controlled first by PI and then by MPC. A nonlinear two-tank process follows. The plot shows set point, actual value, estimate, residual and limits.
+The first demo shows a PT1 process with a limited actuator. A nonlinear two-tank process follows. The pilot study then compares PI and MPC under measurement noise and model error. The plot shows set point, actual value, estimate, residual and limits.
 
 ## Limits
 

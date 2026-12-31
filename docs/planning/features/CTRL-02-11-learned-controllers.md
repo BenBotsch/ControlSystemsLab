@@ -31,7 +31,7 @@ Training for the battery case. That belongs to DigitalTwinRL.
 ## Acceptance
 
 - [ ] Data and training budget are reported separately from the online cost
-- [ ] RL results use several seeds and interquartile means
+- [ ] RL results use several seeds, interquartile means and performance profiles after Agarwal et al.
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -55,3 +55,4 @@ Chapter 1 section CTRL-02 and chapter 5 statistics. See the [guide](../../source
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Completed after a second comparison with the guide.
