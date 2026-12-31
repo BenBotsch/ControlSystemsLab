@@ -2,12 +2,12 @@
 id: CTRL-03-01
 title: "Trial data analysis and splits by trial"
 epic: CTRL-03
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [CTRL-01-05]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-03-01 Trial data analysis and splits by trial

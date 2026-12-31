@@ -2,12 +2,12 @@
 id: CTRL-01-03
 title: "Reference plants PT2, dead time and spring-mass-damper"
 epic: CTRL-01
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [CTRL-01-02]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-01-03 Reference plants PT2, dead time and spring-mass-damper
@@ -105,3 +105,7 @@ The overshoot is read from samples and may miss the peak between them. Whole tur
 ### Definition of done
 
 Data rights, a model card, migration and a comparison of controllers are not concerned because this feature has no external data, no trained model, no changed interface and no candidate. Cancellation and memory limit are not concerned because a run has a fixed number of steps.
+
+### CI run
+
+- 2027-01-01: The [CI run 53057334416](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53057334416) on commit `661a8a9` succeeded. 381 tests passed on `ubuntu-24.04` with Python 3.12.3 and 3.13.14 and on `windows-2025` with Python 3.12.10 and 3.13.17. The status is `done`.

@@ -2,12 +2,12 @@
 id: CTRL-06-01
 title: "Export and import of episode E01"
 epic: CTRL-06
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-05, RK-01-06]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-06-01 Export and import of episode E01

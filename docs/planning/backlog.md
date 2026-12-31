@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. No feature is ready at the moment. [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) and [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) are in review. [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) and [CTRL-01-06](features/CTRL-01-06-control-metrics.md) are implemented and stay `planned` until the features they depend on are done.
+This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready features are [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md), [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md), [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) and [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order of work.
 
@@ -12,10 +12,10 @@ Provide plants, discretisation, measurement model and replay so that every contr
 |---|---|---|---|---|
 | [CTRL-01-01](features/CTRL-01-01-package-and-cpu-reference-loop.md) | Package scaffold and CPU reference loop | done | p0 | none |
 | [CTRL-01-02](features/CTRL-01-02-discretisation-and-integrators.md) | Exact step, Euler and RK4 for linear plants | done | p0 | CTRL-01-01 |
-| [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) | Reference plants PT2, dead time and spring-mass-damper | review | p1 | CTRL-01-02 |
-| [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) | Data objects, measurement model and reproducible clock | review | p0 | CTRL-01-02, RK-01-02 |
-| [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) | Deterministic simulation loop and replay | planned | p0 | CTRL-01-04 |
-| [CTRL-01-06](features/CTRL-01-06-control-metrics.md) | Control quality metrics and limit violations | planned | p0 | CTRL-01-05 |
+| [CTRL-01-03](features/CTRL-01-03-linear-reference-plants.md) | Reference plants PT2, dead time and spring-mass-damper | done | p1 | CTRL-01-02 |
+| [CTRL-01-04](features/CTRL-01-04-data-objects-and-measurement-model.md) | Data objects, measurement model and reproducible clock | done | p0 | CTRL-01-02, RK-01-02 |
+| [CTRL-01-05](features/CTRL-01-05-deterministic-loop-and-replay.md) | Deterministic simulation loop and replay | done | p0 | CTRL-01-04 |
+| [CTRL-01-06](features/CTRL-01-06-control-metrics.md) | Control quality metrics and limit violations | done | p0 | CTRL-01-05 |
 | [CTRL-01-07](features/CTRL-01-07-coupled-tank-plants.md) | Nonlinear tank plants | planned | p1 | CTRL-01-05, CTRL-03-02 |
 | [CTRL-01-08](features/CTRL-01-08-laboratory-plants.md) | Motor, thermal and unstable plants | planned | p2 | CTRL-01-07 |
 | [CTRL-01-09](features/CTRL-01-09-battery-and-building-plants.md) | Battery, chemical process and building plants | planned | p2 | CTRL-01-06, CTRL-01-07 |
@@ -26,7 +26,7 @@ Compare classical, optimising, robust, adaptive, nonlinear and learned controlle
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md) | Loader, data manifest and reference strategy pi_antiwindup | planned | p0 | CTRL-01-05, RK-01-06 |
+| [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md) | Loader, data manifest and reference strategy pi_antiwindup | ready | p0 | CTRL-01-05, RK-01-06 |
 | [CTRL-02-02](features/CTRL-02-02-pid-family-and-classic-structures.md) | PID family and classic control structures | planned | p1 | CTRL-02-01 |
 | [CTRL-02-03](features/CTRL-02-03-state-feedback-lqr-lqg.md) | State feedback, LQR and LQG | planned | p1 | CTRL-02-01, CTRL-04-01, CTRL-02-04 |
 | [CTRL-02-04](features/CTRL-02-04-constrained-mpc.md) | Constrained MPC with solver budget and fallback | planned | p0 | CTRL-02-01 |
@@ -46,7 +46,7 @@ Estimate models from input and output data and judge them on unseen trials, both
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md) | Trial data analysis and splits by trial | planned | p1 | CTRL-01-05 |
+| [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md) | Trial data analysis and splits by trial | ready | p1 | CTRL-01-05 |
 | [CTRL-03-02](features/CTRL-03-02-linear-identification.md) | Linear identification references | planned | p1 | CTRL-03-01 |
 | [CTRL-03-03](features/CTRL-03-03-model-evaluation.md) | Rollout, extrapolation and closed-loop evaluation | planned | p1 | CTRL-03-02 |
 | [CTRL-03-04](features/CTRL-03-04-nonlinear-identification.md) | Nonlinear identification | planned | p2 | CTRL-03-03 |
@@ -59,7 +59,7 @@ Estimate states from noisy and delayed measurements, detect faults and compare p
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) | Complementary filter and linear Kalman filter | planned | p1 | CTRL-01-05 |
+| [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) | Complementary filter and linear Kalman filter | ready | p1 | CTRL-01-05 |
 | [CTRL-04-02](features/CTRL-04-02-advanced-estimators.md) | Nonlinear and advanced estimators | planned | p2 | CTRL-01-07, CTRL-04-01 |
 | [CTRL-04-03](features/CTRL-04-03-fault-model-and-residuals.md) | Fault model, observer residuals and sensor faults | planned | p1 | CTRL-04-01 |
 | [CTRL-04-04](features/CTRL-04-04-diagnosis-methods.md) | Diagnosis methods and external diagnosis data | planned | p2 | CTRL-04-03 |
@@ -86,7 +86,7 @@ Exchange versioned traces and findings with other repositories without sharing a
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md) | Export and import of episode E01 | planned | p0 | CTRL-01-05, RK-01-06 |
+| [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md) | Export and import of episode E01 | ready | p0 | CTRL-01-05, RK-01-06 |
 | [CTRL-06-02](features/CTRL-06-02-artifact-import-check.md) | Quarantine and verification of imported artifacts | planned | p1 | CTRL-06-01, RK-01-05 |
 | [CTRL-06-03](features/CTRL-06-03-fmi-co-simulation.md) | Optional FMI co-simulation adapter | planned | p2 | CTRL-01-07 |
 | [CTRL-06-04](features/CTRL-06-04-digitaltwinrl-integration.md) | Integration check against DigitalTwinRL | planned | p2 | CTRL-02-04, CTRL-06-01, DT-01-04 |

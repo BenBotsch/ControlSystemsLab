@@ -2,12 +2,12 @@
 id: CTRL-01-04
 title: "Data objects, measurement model and reproducible clock"
 epic: CTRL-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-02, RK-01-02]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-01-04 Data objects, measurement model and reproducible clock
@@ -100,3 +100,7 @@ The feature runs no experiment and publishes no value. The queue hides a late me
 ### Definition of done
 
 Data rights, a model card, migration and a comparison of controllers are not concerned because this feature has no external data, no trained model, no earlier format and no candidate. Cancellation and memory limit are not concerned because the feature starts no run.
+
+### CI run
+
+- 2027-01-01: The [CI run 53057334416](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53057334416) on commit `661a8a9` succeeded. 381 tests passed on `ubuntu-24.04` with Python 3.12.3 and 3.13.14 and on `windows-2025` with Python 3.12.10 and 3.13.17. The status is `done`.

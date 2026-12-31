@@ -2,12 +2,12 @@
 id: CTRL-02-01
 title: "Loader, data manifest and reference strategy pi_antiwindup"
 epic: CTRL-02
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-05, RK-01-06]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-02-01 Loader, data manifest and reference strategy pi_antiwindup

@@ -2,7 +2,7 @@
 id: CTRL-01-06
 title: "Control quality metrics and limit violations"
 epic: CTRL-01
-status: planned
+status: done
 priority: p0
 owner: unassigned
 depends_on: [CTRL-01-05]
@@ -105,3 +105,7 @@ The records hold single runs. Strata and intervals have fields and checks, but n
 ### Definition of done
 
 Data rights, a model card and a comparison of controllers are not concerned because this feature has no external data, no trained model and no candidate. No result is published.
+
+### CI run
+
+- 2027-01-01: The [CI run 53057334416](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53057334416) on commit `661a8a9` succeeded. 381 tests passed on `ubuntu-24.04` with Python 3.12.3 and 3.13.14 and on `windows-2025` with Python 3.12.10 and 3.13.17. The status is `done`.

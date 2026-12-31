@@ -2,12 +2,12 @@
 id: CTRL-04-01
 title: "Complementary filter and linear Kalman filter"
 epic: CTRL-04
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [CTRL-01-05]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-04-01 Complementary filter and linear Kalman filter
