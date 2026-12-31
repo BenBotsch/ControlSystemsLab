@@ -4,7 +4,7 @@
 
 **Reproducible control engineering from system identification and sensor fusion to fault-tolerant C++ controllers.**
 
-[![CI](https://github.com/BenBotsch/ControlSystemsLab/actions/workflows/checks.yml/badge.svg?branch=develop)](https://github.com/BenBotsch/ControlSystemsLab/actions/workflows/checks.yml)
+[![CI](https://github.com/BenBotsch/ControlSystemsLab/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/BenBotsch/ControlSystemsLab/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)
 ![Control engineering](https://img.shields.io/badge/scope-control_engineering-4b5563)
 ![Simulation only](https://img.shields.io/badge/plants-simulated_only-4b5563)
@@ -23,9 +23,10 @@ ControlSystemsLab asks when a more complex controller pays off against a well tu
 From the analytic plant to the real-time measurement every control decision stays reproducible with
 the values available at that time.
 
-> **Status.** This repository contains the plan, a first package with a PI loop on a PT1 plant, two
-> reference scripts and example records. There is no controller library yet, and no study has been
-> run.
+> **Status.** This repository contains the plan, a package with a PI loop on a PT1 plant, linear
+> plants with their exact discretisation, the integrators Euler and RK4, a simulation loop, two
+> reference scripts and example records. There is no controller library yet, and no study of
+> controllers has been run.
 
 ## Contents
 
@@ -53,6 +54,9 @@ the values available at that time.
 | PI controller with limits and anti-windup | `src/controlsystemslab/domain/controllers/pi.py` |
 | PT1 plant with an exact step | `src/controlsystemslab/domain/plants/pt1.py` |
 | Reference loop with IAE and effort | `src/controlsystemslab/domain/simulation/reference_loop.py` |
+| Linear plants with their exact discretisation | `src/controlsystemslab/domain/plants/linear.py` |
+| Simulation loop with limits and seeded noise | `src/controlsystemslab/domain/simulation/loop.py` |
+| Integrators Euler and RK4 | `src/controlsystemslab/domain/simulation/integrators.py` |
 | Reference scripts and example records | `examples/` |
 | Planned pilot study, PI against MPC | `examples/study.json` |
 
@@ -76,6 +80,10 @@ flowchart TD
 The integrator holds while the actuator is limited and the error would push the requested value
 further beyond the limit. IAE is the integral of the absolute control error, and effort is the
 integral of the squared executed value.
+
+The general loop in `domain/simulation/loop.py` serves plants with a derivative or a discrete step.
+It measures the plant, asks the controller, clips the action to the limits and holds it for one
+sample. A plant with a derivative needs Euler or RK4, and noise needs a seed.
 
 ### Planned first demo
 
@@ -155,6 +163,10 @@ loop again and redraws the figure.
 uv run --with "figurekit @ git+https://github.com/BenBotsch/FigureKit@d3040f8" python docs/readme/figures.py
 ```
 
+`scripts/step_halving.py` measures the error of Euler and RK4 against the exact step on a damped
+oscillator. The [stored report](reports/tables/CTRL-01-02-step-halving.json) holds the errors and
+the compute times of one machine.
+
 ## Limits
 
 All plants are simulated or emulated. The public project never connects to real actuators, and a
@@ -164,10 +176,11 @@ the figure says nothing about a well tuned PI controller.
 ## Project layout
 
 ```text
-src/controlsystemslab/   controller, plant and reference loop
+src/controlsystemslab/   controllers, plants and simulation loops
 examples/                reference scripts and example records
-tests/                   boundary cases of the loop and checks of the examples
-scripts/                 planning check
+tests/                   tests of the package, its import boundaries and its wheel
+scripts/                 planning check and step halving study
+reports/                 measured tables
 docs/                    architecture, decisions, planning, research and this README's figures
 ```
 
@@ -178,8 +191,10 @@ python scripts/validate_planning.py
 python -m unittest discover -s tests
 uv run --locked pytest
 uv run --locked ruff check . && uv run --locked ruff format --check . && uv run --locked mypy
+uv run --locked pytest -m network
 ```
 
+The last command builds the wheel, installs it in a fresh environment and needs network access.
 Work happens on `develop`, `main` receives releases. The documentation covers the
 [architecture](docs/architecture/overview.md), the [contracts](docs/architecture/contracts.md), the
 [cooperation between repositories](docs/architecture/collaboration.md),
