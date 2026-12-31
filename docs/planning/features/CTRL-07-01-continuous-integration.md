@@ -7,7 +7,7 @@ priority: p0
 owner: unassigned
 depends_on: [CTRL-01-01]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # CTRL-07-01 Continuous integration for Windows and Linux
@@ -95,7 +95,7 @@ A wheel without the folder `plants` fails `test_clean_wheel_install`, and `impor
 
 ### Limits
 
-The package has no runtime dependency, so the SBOM lists no component yet. The check of the workflows reads lines and does not parse YAML. A `permissions` block of a single job is not checked. The build backend is limited to a version range and is not part of the lockfile. Python 3.13 is allowed by the package and not tested. Schema checks, property tests, CLI and API tests, a Docker image and reusable workflows join when their subject exists. A selection of affected packages is not needed for a single package.
+The package has no runtime dependency, so the SBOM lists no component yet. The check of the workflows reads lines and does not parse YAML. A `permissions` block of a single job is not checked. The build backend is limited to a version range and is not part of the lockfile. The installed wheel, lint and types are checked with Python 3.12 only. Schema checks, property tests, CLI and API tests, a Docker image and reusable workflows join when their subject exists. A selection of affected packages is not needed for a single package.
 
 ### Definition of done
 
@@ -104,3 +104,4 @@ Results, data, models, baselines, migration and rights are not concerned because
 ### CI run
 
 - 2026-12-31: The [CI run 53047046568](https://github.com/BenBotsch/ControlSystemsLab/actions/runs/53047046568) on commit `254739f` succeeded and was started by the push. The built wheel was installed on `ubuntu-24.04` with Python 3.12.3 and on `windows-2025` with Python 3.12.10. The dependency check found no known vulnerability, and the SBOM with NumPy and SciPy was stored until 30 January 2027. uv marks the export of the SBOM as experimental. The status is `done`.
+- 2027-01-01: The job `tests` also runs with Python 3.13, which the package permits. `test_every_permitted_python_is_tested` compares the matrix with `requires-python`. All tests passed locally on Windows 11 with Python 3.13.14. The changed workflow has not run on GitHub yet.

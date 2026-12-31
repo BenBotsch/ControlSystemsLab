@@ -1,11 +1,13 @@
 """The workflows must keep minimal rights and immutable references."""
 
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
 
-WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOWS = ROOT / ".github" / "workflows"
 
 
 def problems(text: str) -> list[str]:
@@ -30,6 +32,22 @@ def test_workflows_follow_the_rules() -> None:
     assert {path.name: problems(path.read_text(encoding="utf-8")) for path in files} == {
         path.name: [] for path in files
     }
+
+
+def test_every_permitted_python_is_tested() -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    limits = re.fullmatch(r">=3\.(\d+),<3\.(\d+)", project["requires-python"])
+    assert limits
+    permitted = [f"3.{minor}" for minor in range(int(limits[1]), int(limits[2]))]
+
+    workflow = (WORKFLOWS / "ci.yml").read_text(encoding="utf-8")
+    job = re.search(r"^  tests:\n(?:    .*\n|\n)+", workflow, re.M)
+    assert job
+    matrix = re.search(r"^        python: \[(.*)\]$", job[0], re.M)
+    assert matrix
+    assert re.findall(r'"([^"]+)"', matrix[1]) == permitted
+    # Without this variable uv would take the version from .python-version.
+    assert "UV_PYTHON: ${{ matrix.python }}" in job[0]
 
 
 @pytest.mark.parametrize(
