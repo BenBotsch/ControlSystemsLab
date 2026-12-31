@@ -7,7 +7,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
 # The ResearchKit packages join with the first feature that uses them.
-dependencies = []
+dependencies = ["numpy>=2.1,<3", "scipy>=1.15,<2"]
 
 [project.urls]
 Repository = "https://github.com/BenBotsch/ControlSystemsLab"
@@ -20,7 +20,7 @@ build-backend = "hatchling.build"
 packages = ["src/controlsystemslab"]
 
 [dependency-groups]
-dev = ["mypy", "pytest", "ruff"]
+dev = ["mypy", "pytest", "ruff", "scipy-stubs"]
 
 [tool.ruff]
 line-length = 100

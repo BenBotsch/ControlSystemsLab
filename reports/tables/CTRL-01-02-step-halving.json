@@ -1,0 +1,166 @@
+{
+  "model": {
+    "a": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        -4.0,
+        -0.4
+      ]
+    ],
+    "b": [
+      [
+        0.0
+      ],
+      [
+        4.0
+      ]
+    ],
+    "c": [
+      [
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "case": {
+    "initial_state": [
+      1.0,
+      0.0
+    ],
+    "action": [
+      0.5
+    ],
+    "sample_time": 0.1,
+    "steps": 100
+  },
+  "repeats": 15,
+  "environment": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 165 Stepping 5, GenuineIntel",
+    "python": "3.12.7",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1"
+  },
+  "methods": {
+    "euler": [
+      {
+        "integrator_step": 0.1,
+        "error": 0.8262589255602542,
+        "observed_order": null,
+        "seconds_median": 0.0023905999842099845,
+        "seconds_min": 0.002035000012256205,
+        "seconds_max": 0.00332620000699535
+      },
+      {
+        "integrator_step": 0.05,
+        "error": 0.2515878762365711,
+        "observed_order": 1.7155315493518588,
+        "seconds_median": 0.0025657000369392335,
+        "seconds_min": 0.0023744000354781747,
+        "seconds_max": 0.00457380001898855
+      },
+      {
+        "integrator_step": 0.025,
+        "error": 0.10571014144681606,
+        "observed_order": 1.2509486116085278,
+        "seconds_median": 0.003507799992803484,
+        "seconds_min": 0.003090699960011989,
+        "seconds_max": 0.0054237000294961035
+      },
+      {
+        "integrator_step": 0.0125,
+        "error": 0.04928132309555555,
+        "observed_order": 1.1010008954130825,
+        "seconds_median": 0.004773299966473132,
+        "seconds_min": 0.004602000000886619,
+        "seconds_max": 0.009649500017985702
+      },
+      {
+        "integrator_step": 0.00625,
+        "error": 0.023806685957617146,
+        "observed_order": 1.0496741875109534,
+        "seconds_median": 0.007952399959322065,
+        "seconds_min": 0.00768820004304871,
+        "seconds_max": 0.014498799981083721
+      },
+      {
+        "integrator_step": 0.003125,
+        "error": 0.011701912002957005,
+        "observed_order": 1.0246225278343695,
+        "seconds_median": 0.014673599973320961,
+        "seconds_min": 0.013718699978198856,
+        "seconds_max": 0.01950240001315251
+      },
+      {
+        "integrator_step": 0.0015625,
+        "error": 0.0058014583166342,
+        "observed_order": 1.0122567722067355,
+        "seconds_median": 0.027342399989720434,
+        "seconds_min": 0.025628099974710494,
+        "seconds_max": 0.03639670001575723
+      }
+    ],
+    "rk4": [
+      {
+        "integrator_step": 0.1,
+        "error": 4.9836487513527095e-05,
+        "observed_order": null,
+        "seconds_median": 0.004026000038720667,
+        "seconds_min": 0.0034365999745205045,
+        "seconds_max": 0.006055800011381507
+      },
+      {
+        "integrator_step": 0.05,
+        "error": 3.085808584241123e-06,
+        "observed_order": 4.013481912488589,
+        "seconds_median": 0.00548190000699833,
+        "seconds_min": 0.005119499983265996,
+        "seconds_max": 0.009681599971372634
+      },
+      {
+        "integrator_step": 0.025,
+        "error": 1.9232409184666288e-07,
+        "observed_order": 4.004037171808533,
+        "seconds_median": 0.009447999997064471,
+        "seconds_min": 0.008440900011919439,
+        "seconds_max": 0.014088199997786433
+      },
+      {
+        "integrator_step": 0.0125,
+        "error": 1.1995494375582894e-08,
+        "observed_order": 4.002974973568347,
+        "seconds_median": 0.016937400039751083,
+        "seconds_min": 0.015491400030441582,
+        "seconds_max": 0.026600100041832775
+      },
+      {
+        "integrator_step": 0.00625,
+        "error": 7.488206721362189e-10,
+        "observed_order": 4.0017285441745605,
+        "seconds_median": 0.03463280003052205,
+        "seconds_min": 0.029139499994926155,
+        "seconds_max": 0.050886499986518174
+      },
+      {
+        "integrator_step": 0.003125,
+        "error": 4.677086495874505e-11,
+        "observed_order": 4.00093824823067,
+        "seconds_median": 0.0659439000301063,
+        "seconds_min": 0.05712909996509552,
+        "seconds_max": 0.10899219999555498
+      },
+      {
+        "integrator_step": 0.0015625,
+        "error": 2.9222735342671058e-12,
+        "observed_order": 4.000446979035579,
+        "seconds_median": 0.12281430000439286,
+        "seconds_min": 0.11636430001817644,
+        "seconds_max": 0.1722654000041075
+      }
+    ]
+  }
+}

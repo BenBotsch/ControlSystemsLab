@@ -1,4 +1,4 @@
-"""The domain must import only the standard library and itself."""
+"""The domain must import only the standard library, NumPy, SciPy and itself."""
 
 import ast
 import sys
@@ -9,7 +9,7 @@ OWN = "controlsystemslab.domain"
 
 # Adding a third-party import means adding it here and to the dependencies of the package.
 # A vendor SDK never belongs here, it is wrapped by an adapter.
-ALLOWED: frozenset[str] = frozenset()
+ALLOWED = frozenset({"numpy", "scipy"})
 
 
 def foreign_imports(source: str) -> set[str]:
