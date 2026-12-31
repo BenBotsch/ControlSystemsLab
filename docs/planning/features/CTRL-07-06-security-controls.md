@@ -1,0 +1,62 @@
+---
+id: CTRL-07-06
+title: "Controls from the threat model"
+epic: CTRL-07
+status: planned
+priority: p1
+owner: unassigned
+depends_on: [CTRL-06-02]
+created_at: 2026-12-31
+updated_at: 2026-12-31
+---
+
+# CTRL-07-06 Controls from the threat model
+
+Epic [CTRL-07](../epics/CTRL-07-platform-and-delivery.md) Interfaces, delivery and operations
+
+## Goal
+
+Turn the threat model into tests.
+
+## Scope
+
+- Field allowlist for traces
+- Sources are data and never instructions
+- Unique package source, lockfile and approved wheels
+- Isolated decoder with limits for size, paths, resolution and compute time
+- Data classes public, synthetic-reviewed, restricted and sensitive
+
+## Not in scope
+
+Processing of sensitive or personal data, which stays disabled.
+
+## Acceptance
+
+- [ ] Artificial markers never appear in logs and reports
+- [ ] A damaged download ends the import before a model starts
+- [ ] An unknown package supplier is rejected
+- [ ] Data of unknown origin stays blocked
+
+The [definition of done](../definition-of-done.md) applies as well.
+
+## Tests
+
+- `marker_not_in_logs`
+- `damaged_artifact_stops_import`
+
+## Expected artifacts
+
+- `tests/integration/`
+- `SECURITY.md`
+
+## Depends on
+
+- [CTRL-06-02](CTRL-06-02-artifact-import-check.md) Quarantine and verification of imported artifacts
+
+## Source
+
+Chapter 6 threat model. See the [guide](../../source/ControlSystemsLab.md).
+
+## History
+
+- 2026-12-31: Created from the guide. No implementation and no measurement yet.

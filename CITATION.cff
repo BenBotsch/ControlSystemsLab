@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "ControlSystemsLab"
+abstract: "Reproducible control engineering from system identification and sensor fusion to fault-tolerant C++ controllers."
+type: software
+authors:
+  - family-names: Botsch
+    given-names: Benny
+repository-code: "https://github.com/BenBotsch/ControlSystemsLab"
+license: MIT

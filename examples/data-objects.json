@@ -1,0 +1,8 @@
+{
+  "plant": {"kind":"pt1","gain":1.0,"tau_s":2.0},
+  "controller":{"kind":"pi","kp":1.5,"ki_per_s":0.8},
+  "sample_period_s":0.1,
+  "bounds":[0,1.2],
+  "observation":{"tick":0,"value":0.0,"quality":"valid"},
+  "action":{"requested":1.5,"applied":1.2,"status":"limited"}
+}

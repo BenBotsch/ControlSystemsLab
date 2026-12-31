@@ -1,0 +1,9 @@
+# Decisions
+
+A decision is `proposed` until the maintainer accepts it. An accepted decision is replaced by a new record and never rewritten.
+
+| Record | Title | Status |
+|---|---|---|
+| [ADR-001](ADR-001-available-information.md) | Decisions use available information only | proposed |
+| [ADR-002](ADR-002-ports-and-adapters.md) | Modular monolith with ports and adapters | proposed |
+| [ADR-003](ADR-003-simulation-first.md) | Simulation before hardware | proposed |

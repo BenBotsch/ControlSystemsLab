@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "study_id": "controlsystemslab-pilot-01",
+  "dataset": "controlsystemslab-dev@1",
+  "protocol": "controlsystemslab.primary@1",
+  "partition": "development",
+  "group_key": "plant_trial",
+  "strategies": [
+    "pi_antiwindup",
+    "constrained_mpc"
+  ],
+  "metric": "integral_absolute_error@1",
+  "direction": "min",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "network": "off",
+  "on_failure": "record_and_flag"
+}

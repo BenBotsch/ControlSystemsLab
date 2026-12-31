@@ -1,0 +1,12 @@
+proposal_id: transfer-e01-01
+producer: CyberSecurityLab
+consumer: ControlSystemsLab
+type: regression_fixture
+source_event: E01-003
+hypothesis: Delayed observations must not change earlier decisions
+allowed_uses: [development, regression]
+forbidden_uses: [sealed_evaluation]
+baseline: replay_v1
+candidate: replay_available_at_v2
+required_checks: [schema, rights, as_of_time, deterministic_replay]
+status: proposed

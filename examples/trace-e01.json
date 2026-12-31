@@ -1,0 +1,18 @@
+{
+  "schema": "portfolio.trace@1",
+  "episode_id": "E01",
+  "event_id": "E01-003",
+  "producer": "ControlSystemsLab",
+  "occurred_at": "2026-01-05T00:30:00Z",
+  "observed_at": "2026-01-05T00:32:00Z",
+  "interval_seconds": 900,
+  "measurements": {
+    "required_kw": 4.0,
+    "served_kw": 3.0,
+    "battery_kwh": 2.75
+  },
+  "quality": ["late"],
+  "partition": "fixture",
+  "rights": "synthetic-demo",
+  "parent_ids": ["E01-002"]
+}
