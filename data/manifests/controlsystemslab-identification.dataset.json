@@ -1,0 +1,14 @@
+{
+  "id": "controlsystemslab-identification",
+  "revision": "1",
+  "sha256": "f1a8c9122e0b0d2f7a3bb67a11d09216a176794bc9410278d95c7d038c642434",
+  "source_uri": "https://github.com/BenBotsch/ControlSystemsLab/blob/develop/data/fixtures/controlsystemslab-identification.json",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "development",
+    "regression"
+  ],
+  "sensitivity": "public",
+  "group_key": "trial",
+  "schema_rev": "controlsystemslab.recording@1"
+}

@@ -55,6 +55,10 @@ The diagram shows the primary component of a run. Further models, prompt version
 
 Timestamps are UTC in RFC 3339. Local legal dates are calendar days with a jurisdiction. Physical quantities always carry a unit. A confidence is called a probability only when event, reference population and calibration are defined. Money is stored in minor units or as Decimal, and a rounded display value is never an input. Raw data, derived tables and publishable summaries are stored separately.
 
+## Identification data
+
+A dataset for the identification has the schema `controlsystemslab.recording@1`. Each recording names its trial, its sample period, the unit of both signals, the actuator limits and the samples with a known error. A missing output is `null`. The protocol in [protocols/identification/v1](../../protocols/identification/v1/protocol.json) names the digests of the data and the split together with the settings for windows, dead time, scaling and folds. It is a draft without metrics. The conventions are in [ADR-011](../adr/ADR-011-identification-data.md).
+
 ## Metric record
 
 [metric-record.schema.json](../../examples/metric-record.schema.json) is the minimal form. The full schema family also needs value ranges per metric, strata, the interval method and failure reasons. `undefined`, for example without positive cases, differs from a technical error. An importer validates the schema first, then foreign keys and invariants across domains.

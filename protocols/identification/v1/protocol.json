@@ -1,0 +1,32 @@
+{
+  "id": "controlsystemslab.identification",
+  "version": 1,
+  "status": "draft",
+  "task": "Identify a model with one input and one output from recorded trials",
+  "input_schema": "controlsystemslab.recording@1",
+  "dataset": {
+    "id": "controlsystemslab-identification",
+    "revision": "1",
+    "sha256": "f1a8c9122e0b0d2f7a3bb67a11d09216a176794bc9410278d95c7d038c642434"
+  },
+  "split": {
+    "id": "controlsystemslab-identification-split",
+    "method": "by-trial@1",
+    "digest": "a8736c22d7ece57b8677341a0e12f165e185fe559a23de5bf837f4f5a24c3259"
+  },
+  "windows": {
+    "length": 50,
+    "stride": 25
+  },
+  "dead_time": {
+    "max_lag": 12,
+    "prewhitening_order": 16,
+    "significance": 0.01
+  },
+  "scaling": "mean-and-deviation@1",
+  "parameter_search": {
+    "method": "folds-by-trial@1",
+    "folds": 4
+  },
+  "metrics": []
+}

@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready features are [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md), [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) and [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md).
+This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready features are [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) and [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order of work.
 
@@ -46,7 +46,7 @@ Estimate models from input and output data and judge them on unseen trials, both
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md) | Trial data analysis and splits by trial | ready | p1 | CTRL-01-05 |
+| [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md) | Trial data analysis and splits by trial | review | p1 | CTRL-01-05 |
 | [CTRL-03-02](features/CTRL-03-02-linear-identification.md) | Linear identification references | planned | p1 | CTRL-03-01 |
 | [CTRL-03-03](features/CTRL-03-03-model-evaluation.md) | Rollout, extrapolation and closed-loop evaluation | planned | p1 | CTRL-03-02 |
 | [CTRL-03-04](features/CTRL-03-04-nonlinear-identification.md) | Nonlinear identification | planned | p2 | CTRL-03-03 |

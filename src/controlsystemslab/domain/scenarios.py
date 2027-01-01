@@ -22,6 +22,7 @@ from controlsystemslab.domain.json_values import (
     object_fields,
     text,
 )
+from controlsystemslab.domain.partitions import select_groups
 from controlsystemslab.domain.plants.models import plant_from_json
 from controlsystemslab.domain.specs import DisturbanceKind, DisturbanceSpec, PlantSpec
 
@@ -122,8 +123,6 @@ def select_partition(
 ) -> tuple[Scenario, ...]:
     """Return the cases of one partition for a permitted use.
 
-    `SplitManifest` already guarantees that no group is in two partitions.
-
     Args:
         scenarios: All cases of the dataset.
         dataset: Manifest of the dataset.
@@ -136,25 +135,16 @@ def select_partition(
             group is not assigned or the partition does not exist.
     """
     scenarios = tuple(scenarios)
-    if use not in dataset.allowed_uses:
-        permitted = ", ".join(sorted(dataset.allowed_uses))
-        raise ValueError(f"the dataset does not permit the use {use!r}, only {permitted}")
-    if dataset.schema_rev != SCHEMA:
-        raise ValueError(f"schema_rev is {dataset.schema_rev}, expected {SCHEMA}")
-    if dataset.group_key != GROUP_KEY:
-        raise ValueError(f"group_key is {dataset.group_key}, expected {GROUP_KEY}")
-    if split.dataset_digest != dataset.sha256:
-        raise ValueError("the split belongs to other data")
-    partitions = {item.name: item.groups for item in split.partitions}
-    present = {scenario.group for scenario in scenarios}
-    assigned = {exclusion.group for exclusion in split.exclusions}.union(*partitions.values())
-    for group in sorted(map(str, present - assigned)):
-        raise ValueError(f"the split does not assign the group {group}")
-    for group in sorted(map(str, assigned - present)):
-        raise ValueError(f"the group {group} of the split has no cases")
-    if partition not in partitions:
-        raise ValueError(f"there is no partition {partition!r}, only {', '.join(partitions)}")
-    return tuple(scenario for scenario in scenarios if scenario.group in partitions[partition])
+    chosen = select_groups(
+        {scenario.group for scenario in scenarios},
+        dataset=dataset,
+        split=split,
+        partition=partition,
+        use=use,
+        schema=SCHEMA,
+        group_key=GROUP_KEY,
+    )
+    return tuple(scenario for scenario in scenarios if scenario.group in chosen)
 
 
 def _scenario(data: object) -> Scenario:

@@ -1,0 +1,25 @@
+{
+  "id": "controlsystemslab-identification-split",
+  "dataset_digest": "f1a8c9122e0b0d2f7a3bb67a11d09216a176794bc9410278d95c7d038c642434",
+  "method": "by-trial@1",
+  "seed": 0,
+  "partitions": {
+    "test": [
+      "binary-high",
+      "binary-low"
+    ],
+    "train": [
+      "binary-middle",
+      "binary-slow",
+      "binary-wide",
+      "saturated"
+    ]
+  },
+  "exclusions": [
+    {
+      "group": "constant",
+      "reason": "Constant input without excitation"
+    }
+  ],
+  "digest": "a8736c22d7ece57b8677341a0e12f165e185fe559a23de5bf837f4f5a24c3259"
+}

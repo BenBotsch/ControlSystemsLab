@@ -9,7 +9,8 @@ import pytest
 from bb_contracts import digest_of
 from numpy.testing import assert_allclose
 
-from controlsystemslab.adapters.scenario_files import MAX_BYTES, load_scenarios
+from controlsystemslab.adapters.dataset_files import MAX_BYTES
+from controlsystemslab.adapters.scenario_files import load_scenarios
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 CASES = DATA / "fixtures" / "controlsystemslab-dev.json"
