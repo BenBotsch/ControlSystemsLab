@@ -1,6 +1,6 @@
 # ADR-011 Trials, splits and learning from identification data
 
-Status: proposed
+Status: accepted
 
 Date: 2027-01-01
 
@@ -29,4 +29,4 @@ The check for whiteness also refuses some inputs for which the estimate would ha
 
 ## Origin
 
-The split by trial series and learning from training data only come from the guide. The other conventions were chosen for CTRL-03-01.
+The split by trial series and learning from training data only come from the guide. The other conventions were chosen for CTRL-03-01. The maintainer accepted them on 1 January 2027.

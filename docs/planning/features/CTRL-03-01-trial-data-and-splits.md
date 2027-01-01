@@ -57,6 +57,7 @@ Chapter 1 section CTRL-03 step 1. See the [guide](../../source/ControlSystemsLab
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2027-01-01: Implemented the recordings, the split by trial, the analysis, windows, scaling, folds and the draft of the protocol. The conventions are in [ADR-011](../../adr/ADR-011-identification-data.md) with the status `proposed`. The status is `review`, because CI has not run on GitHub yet.
+- 2027-01-01: The maintainer accepted [ADR-011](../../adr/ADR-011-identification-data.md).
 
 ### State of the acceptance criteria
 
