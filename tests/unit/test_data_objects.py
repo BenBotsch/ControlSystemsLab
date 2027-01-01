@@ -89,6 +89,16 @@ def test_example_objects_validate() -> None:
     ("path", "value", "message"),
     [
         (("plant", "kind"), "pt9", "plant kind"),
+        (
+            ("plant",),
+            {
+                "kind": "pt2",
+                "gain": 1.0,
+                "natural_frequency_rad_per_s": 1.0,
+                "damping_ratio": 0.7,
+            },
+            "plant kind",
+        ),
         (("plant", "tau_s"), 0.0, "tau"),
         (("plant", "tau_s"), "2", "tau_s"),
         (("plant", "tau_min"), 2.0, "plant"),

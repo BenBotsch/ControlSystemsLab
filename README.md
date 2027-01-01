@@ -25,8 +25,8 @@ the values available at that time.
 
 > **Status.** This repository contains the plan, a package with a PI loop on a PT1 plant, linear
 > plants with their exact discretisation, the integrators Euler and RK4, a simulation loop, two
-> reference scripts and example records. There is no controller library yet, and no study of
-> controllers has been run.
+> reference scripts and example records. The only registered strategy is `pi_antiwindup`, and no
+> study of controllers has been run.
 
 ## Contents
 
@@ -56,6 +56,8 @@ the values available at that time.
 | Reference loop with IAE and effort | `src/controlsystemslab/domain/simulation/reference_loop.py` |
 | Linear plants with their exact discretisation | `src/controlsystemslab/domain/plants/linear.py` |
 | Simulation loop with limits and seeded noise | `src/controlsystemslab/domain/simulation/loop.py` |
+| Registered strategy `pi_antiwindup` | `src/controlsystemslab/bootstrap/strategies.py` |
+| Constructed development cases with manifests | `data/` |
 | Integrators Euler and RK4 | `src/controlsystemslab/domain/simulation/integrators.py` |
 | Reference scripts and example records | `examples/` |
 | Planned pilot study, PI against MPC | `examples/study.json` |
@@ -177,6 +179,7 @@ the figure says nothing about a well tuned PI controller.
 
 ```text
 src/controlsystemslab/   controllers, plants and simulation loops
+data/                    constructed development cases and their manifests
 examples/                reference scripts and example records
 tests/                   tests of the package, its import boundaries and its wheel
 scripts/                 planning check and step halving study

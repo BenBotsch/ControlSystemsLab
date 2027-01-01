@@ -14,6 +14,8 @@ LAYERS = {
     "ports": {"domain", "ports"},
     "application": {"domain", "ports", "application"},
     "adapters": {"domain", "ports", "adapters"},
+    # The composition root is the only place that knows every layer.
+    "bootstrap": {"domain", "ports", "application", "adapters", "bootstrap"},
 }
 
 # Adding a third-party import means adding it here and to the dependencies of the package.
@@ -72,6 +74,7 @@ def test_every_folder_has_a_rule() -> None:
         ("ports", {"torch.nn", "openai", "application", "adapters"}),
         ("application", {"torch.nn", "openai", "adapters"}),
         ("adapters", {"application"}),
+        ("bootstrap", {"torch.nn", "openai"}),
     ],
 )
 def test_forbidden_imports_are_detected(layer: str, expected: set[str]) -> None:

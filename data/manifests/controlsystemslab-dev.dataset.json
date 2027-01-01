@@ -1,0 +1,14 @@
+{
+  "id": "controlsystemslab-dev",
+  "revision": "1",
+  "sha256": "6a01047282caef589eeb3a65f8bb2538a7452dadc3bbf926b49efee50df37727",
+  "source_uri": "https://github.com/BenBotsch/ControlSystemsLab/blob/develop/data/fixtures/controlsystemslab-dev.json",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "development",
+    "regression"
+  ],
+  "sensitivity": "public",
+  "group_key": "plant_trial",
+  "schema_rev": "controlsystemslab.scenario@1"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "controlsystemslab-dev-split",
+  "dataset_digest": "6a01047282caef589eeb3a65f8bb2538a7452dadc3bbf926b49efee50df37727",
+  "method": "by-plant@1",
+  "seed": 0,
+  "partitions": {
+    "development": [
+      "pt1-gain-0.8-tau-5",
+      "pt1-gain-1-tau-2",
+      "pt2-damping-0.7"
+    ]
+  },
+  "exclusions": [],
+  "digest": "b2bad9cd42e4980c58fc0345eca01b4da820f687f3ede162f122a9bbb6bb1b46"
+}

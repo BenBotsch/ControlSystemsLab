@@ -17,6 +17,8 @@
 
 `score_run` in `application/score_run.py` checks the limits of such a run and computes its metrics. The report lists the limits before the scores. MetricSpec and Score are in `domain/scores.py`. Direction, population, aggregation and missing policy are not implemented yet, because no feature compares several runs. The conventions are in [ADR-009](../adr/ADR-009-control-metrics.md).
 
+`load_scenarios` in `adapters/scenario_files.py` returns the cases of one partition after it has checked the digest, the permitted use and the groups. `strategy_task` in `application/scenario_setup.py` reduces a case to what a strategy may know, and `scenario_setup` creates the setup of a run. Strategies are registered in `bootstrap/strategies.py` under a name and a version. The conventions are in [ADR-010](../adr/ADR-010-cases-and-strategies.md).
+
 ## Shared data model
 
 ```mermaid

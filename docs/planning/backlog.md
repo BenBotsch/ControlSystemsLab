@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready features are [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md), [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md), [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) and [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md).
+This file lists all features of ControlSystemsLab. The feature files contain scope, acceptance criteria and tests. The ready features are [CTRL-03-01](features/CTRL-03-01-trial-data-and-splits.md), [CTRL-04-01](features/CTRL-04-01-complementary-and-kalman-filter.md) and [CTRL-06-01](features/CTRL-06-01-e01-trace-export-and-import.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order of work.
 
@@ -26,7 +26,7 @@ Compare classical, optimising, robust, adaptive, nonlinear and learned controlle
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md) | Loader, data manifest and reference strategy pi_antiwindup | ready | p0 | CTRL-01-05, RK-01-06 |
+| [CTRL-02-01](features/CTRL-02-01-pi-antiwindup-reference.md) | Loader, data manifest and reference strategy pi_antiwindup | review | p0 | CTRL-01-05, RK-01-06 |
 | [CTRL-02-02](features/CTRL-02-02-pid-family-and-classic-structures.md) | PID family and classic control structures | planned | p1 | CTRL-02-01 |
 | [CTRL-02-03](features/CTRL-02-03-state-feedback-lqr-lqg.md) | State feedback, LQR and LQG | planned | p1 | CTRL-02-01, CTRL-04-01, CTRL-02-04 |
 | [CTRL-02-04](features/CTRL-02-04-constrained-mpc.md) | Constrained MPC with solver budget and fallback | planned | p0 | CTRL-02-01 |
