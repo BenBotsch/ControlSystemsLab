@@ -1,6 +1,6 @@
 # ADR-010 Groups of cases and what a strategy may know
 
-Status: proposed
+Status: accepted
 
 Date: 2027-01-01
 
@@ -30,4 +30,4 @@ Conditional integration lets the request swing around the limit by a small amoun
 
 ## Origin
 
-Conditional integration, the use of the applied action and the separation of groups come from the guide. The other conventions were chosen for CTRL-02-01.
+Conditional integration, the use of the applied action and the separation of groups come from the guide. The other conventions were chosen for CTRL-02-01. The maintainer accepted them on 1 January 2027.

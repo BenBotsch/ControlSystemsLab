@@ -61,6 +61,7 @@ Chapter 1 section CTRL-02, chapter 7 pull request 2. See the [guide](../../sourc
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2027-01-01: Implemented the loader, 12 constructed cases with manifests, the strategy port, the registry and `pi_antiwindup@1`. The conventions are in [ADR-010](../../adr/ADR-010-cases-and-strategies.md) with the status `proposed`. The status is `review`, because CI has not run on GitHub yet.
+- 2027-01-01: The maintainer accepted [ADR-010](../../adr/ADR-010-cases-and-strategies.md).
 
 ### State of the acceptance criteria
 

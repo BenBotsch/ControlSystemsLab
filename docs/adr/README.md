@@ -13,4 +13,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-007](ADR-007-time-and-measurements.md) | Time, availability and missing values of measurements | accepted |
 | [ADR-008](ADR-008-closed-loop-and-replay.md) | Order, fallback and replay of the closed loop | accepted |
 | [ADR-009](ADR-009-control-metrics.md) | Conventions for control metrics and limits | accepted |
-| [ADR-010](ADR-010-cases-and-strategies.md) | Groups of cases and what a strategy may know | proposed |
+| [ADR-010](ADR-010-cases-and-strategies.md) | Groups of cases and what a strategy may know | accepted |
